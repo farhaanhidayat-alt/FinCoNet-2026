@@ -264,7 +264,7 @@
             position: relative;
             height: 72vh;
             min-height: 420px;
-            background-image: linear-gradient(rgba(11, 57, 84, 0.45), rgba(11, 57, 84, 0.75)), url('https://drive.google.com/thumbnail?id=1CVTTpLqFR4yRRMC0W-ezxTcu4uiPzpAm&sz=w2000');
+            background-image: linear-gradient(rgba(11, 57, 84, 0.40), rgba(11, 57, 84, 0.55)), url('https://drive.google.com/thumbnail?id=1CVTTpLqFR4yRRMC0W-ezxTcu4uiPzpAm&sz=w2000');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -275,7 +275,7 @@
             text-align: center;
             color: var(--text-light);
             padding: 60px max(20px, calc((100% - 1300px) / 2)) 0;
-            margin-bottom: 40px;
+            margin-bottom: 0;
         }
         .hero h1 {
             font-size: clamp(2rem, 3.8vw, 2.7rem);
@@ -284,8 +284,12 @@
             font-weight: 700;
             line-height: 1.25;
             letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
         }
         .hero p {
+            position: relative;
+            z-index: 1;
             font-size: clamp(1rem, 1.6vw, 1.2rem);
             font-weight: 400;
             background: rgba(255, 255, 255, 0.15);
@@ -296,16 +300,17 @@
             border: 1px solid rgba(255, 255, 255, 0.25);
             display: inline-block;
         }
+        /* Seamless blur fade ke section berikutnya (gaya sama dengan card event) */
         .hero::after {
             content: '';
             position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50%;
-            height: 12px;
-            background: linear-gradient(to right, #edad4c, #4fc4b4, #478dd1);
-            border-radius: 4px 4px 0 0;
+            left: 0; right: 0; bottom: 0;
+            height: 32%;
+            pointer-events: none;
+            background: linear-gradient(to top, rgba(15,31,61,1) 0%, rgba(15,31,61,0.45) 45%, rgba(15,31,61,0) 100%);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 45%, transparent 100%);
         }
 
         /* ================= 4. GLOBAL SECTION & ANIMATIONS ================= */
@@ -406,7 +411,25 @@
         .info-item-content { flex: 1; font-size: 0.9rem; line-height: 1.5; color: var(--text-dark); }
 
         /* ================= 5. SECTION: INFORMATION ABOUT THE MEETING ================= */
-        #information { background-color: #ffffff; padding-bottom: 80px; }
+        #information {
+            background-color: var(--primary-color);
+            padding-bottom: 80px;
+        }
+        #information h2.section-title { color: #ffffff; }
+        #information .bento-item.info-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: none;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+        #information .bento-item.info-card:hover { background: rgba(255, 255, 255, 0.09); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
+        #information .info-card .bento-header { color: #ffffff; }
+        #information .toggle-icon { stroke: #4fc4b4; }
+        #information .bento-content { color: rgba(255, 255, 255, 0.85); }
+        #information .bento-content li { color: rgba(255, 255, 255, 0.85); border-bottom-color: rgba(255, 255, 255, 0.14); }
+        #information .doc-list-wrapper li.doc-highlight-card { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); box-shadow: none; }
+        #information .doc-list-wrapper li.doc-highlight-card:hover { background-color: rgba(255, 255, 255, 0.10); border-color: #4fc4b4; }
+        #information .doc-list-wrapper li.doc-highlight-card p.doc-text { color: rgba(255, 255, 255, 0.88); }
         .bento-content ul:not(.doc-list-wrapper) {
             list-style-type: disc;
             padding-left: 20px;
@@ -468,9 +491,10 @@
             transition: var(--transition-apple);
             position: relative;
             padding: 0;
+            height: 450px;
         }
         .event-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-        .event-img-wrapper { position: relative; width: 100%; height: 200px; overflow: hidden; }
+        .event-img-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; background: #e9eef2; }
         .event-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
         .event-card:hover .event-img { transform: scale(1.04); }
         .event-badge {
@@ -488,14 +512,20 @@
             letter-spacing: 0.3px;
         }
         .event-info {
-            padding: 22px;
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            padding: 90px 20px 20px;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
             text-align: left;
+            background: linear-gradient(to top, rgba(15,31,61,0.75) 0%, rgba(15,31,61,0.35) 60%, rgba(15,31,61,0) 100%);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            -webkit-mask-image: linear-gradient(to top, #000 60%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 60%, transparent 100%);
         }
-        .event-info h3 { color: var(--primary-color); font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
-        .event-info p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1; line-height: 1.5; }
+        .event-info h3 { color: #ffffff; font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+        .event-info p { color: rgba(255,255,255,0.92); font-size: 0.88rem; margin-bottom: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .event-info .btn-detail { margin-top: 0; }
 
         /* Accordion Cards */
         .info-card .bento-header {
@@ -628,7 +658,7 @@
         }
         .modal-overlay.active { opacity: 1; visibility: visible; }
         .modal-card {
-            background: #ffffff; border-radius: var(--radius-lg); max-width: 580px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); position: relative; transform: scale(0.95); transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1); border: 1px solid var(--border-color);
+            background: #ffffff; border-radius: var(--radius-lg); max-width: 800px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); position: relative; transform: scale(0.95); transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1); border: 1px solid var(--border-color);
         }
         .modal-overlay.active .modal-card { transform: scale(1); }
         .modal-close-btn {
@@ -683,6 +713,22 @@
         }
         .event-notes-box h4 { color: var(--primary-color); margin-bottom: 10px; font-size: 1.05rem; font-weight: 700; }
         .event-notes-box ul { margin: 8px 0 12px 20px; }
+
+        /* Foto lokasi, rundown, dan peringatan pada kotak dinner */
+        .venue-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+        .venue-photos figure { margin: 0; }
+        .venue-photos img { width: 100%; height: 220px; object-fit: cover; display: block; border-radius: var(--radius-sm); background: #e9eef2; }
+        .venue-photos figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
+        @media (max-width: 600px) { .venue-photos { grid-template-columns: 1fr; } .venue-photos img { height: 200px; } }
+        .event-notes-box .rundown-title { margin: 28px 0 12px; }
+        .event-notes-box .rundown-table { margin-bottom: 0; background: #ffffff; }
+        .event-notes-box .rundown-table table { min-width: 560px; }
+        .event-notes-box .rundown-table td ul { margin: 8px 0 0 4px; padding-left: 18px; list-style: disc; }
+        .event-notes-box .rundown-table td li { margin-bottom: 4px; }
+        .advisory-box { display: flex; align-items: flex-start; gap: 18px; margin-top: 20px; padding: 18px 22px; background: #f8e3e3; border: 1px solid #d9696a; border-radius: var(--radius-md); color: #2c2c2e; }
+        .advisory-icon { width: 44px; height: 38px; flex-shrink: 0; margin-top: 4px; }
+        .advisory-text { line-height: 1.7; }
+        .advisory-text hr { border: none; border-top: 1px solid #d9696a; margin: 14px 0; }
 
         /* Table Design */
         .table-responsive {
@@ -789,7 +835,7 @@
     <!-- ================= SHARED HEADER ================= -->
     <header class="main-header">
         <a onclick="showHome()" class="logo-group">
-          <img src="https://lh3.googleusercontent.com/d/1ITsLBB75-Cr0XKoSOclRXMFBbcRk0F1J=w200?authuser=0" alt="OJK Logo" class="logo">
+          <img src="https://drive.google.com/thumbnail?id=1EtdCWBG8g8Xv2lAiQfNycACkgla23tOj&sz=w200" alt="OJK Logo" class="logo">
           <img src="https://drive.google.com/thumbnail?id=1jnDlOEgIkOIJl0yhLXHKFbGl7uHLxyL-&sz=w200" alt="FinCoNet Logo" class="logo">
         </a>
         
@@ -1245,13 +1291,14 @@
             <button onclick="showHome()" class="back-btn lang" data-en="Back to Home" data-id="Kembali ke Beranda">
                 Back to Home
             </button>
-            <h1 class="lang" data-en="Main Event - Day 1" data-id="Acara Utama - Hari 1">Main Event - Day 1</h1>
+            <h1 class="lang" data-en="FinCoNet Annual General Meeting - Day 1" data-id="Rapat Umum Tahunan FinCoNet - Hari Ke-1">FinCoNet Annual General Meeting - Day 1</h1>
             <h2 class="lang" data-en="Wednesday, December 2nd 2026" data-id="Rabu, 2 Desember 2026">Wednesday, December 2nd 2026</h2>
             <div class="table-responsive">
                 <table>
                     <thead>
                         <tr>
                             <th class="lang" data-en="Time (WITA)" data-id="Waktu (WITA)">Time (WITA)</th>
+                            <th class="lang" data-en="Duration" data-id="Durasi">Duration</th>
                             <th class="lang" data-en="Agenda" data-id="Agenda">Agenda</th>
                             <th class="lang" data-en="Participants/PIC" data-id="Peserta/PIC">Participants/PIC</th>
                             <th class="lang" data-en="Location" data-id="Lokasi">Location</th>
@@ -1260,30 +1307,34 @@
                     <tbody>
                         <tr>
                             <td>08:30-09:00</td>
+                            <td style="text-align:center; white-space:nowrap;">30'</td>
                             <td class="lang" data-en="Registration" data-id="Registrasi">Registration</td>
                             <td class="lang" data-en="± 70 – 80 FinConet members, associates, and observers" data-id="± 70 – 80 Anggota, kolega, dan pengamat FinConet">± 70 – 80 FinConet members, associates, and observers</td>
                             <td>Candi Ballroom, Apurva Kempinski</td>
+                        </tr>
                         <tr>
                             <td>09:00-09:15</td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
                             <td class="lang" data-en="Opening remarks" data-id="Sambutan Pembukaan">Opening remarks</td>
                             <td></td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>09:15-10:00</td>
+                            <td style="text-align:center; white-space:nowrap;">45'</td>
                             <td class="lang" data-en="<strong>Introduction to FinCoNet for recently joined Members and Associates</strong>" data-id="<strong>Pengenalan FinCoNet untuk Anggota dan Kolega yang baru bergabung</strong>"><strong>Introduction to FinCoNet for recently joined Members and Associates</strong></td>
                             <td></td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>10:00-12:00</td>
-                            <td class="lang" data-en="<strong>Session for FinCoNet Members, regarding:</strong><ol style='padding-left:15px;'><li>Administrative issues</li><li>FinCoNet Elections</li><li>Documents for Noting/Discussion/Approval</li><li>Financial Issues</li><li>Others</li></ol>" data-id="<strong>Sesi untuk Anggota FinCoNet, tentang:</strong><ol style='padding-left:15px;'><li>Masalah Administrasi</li><li>Pemilihan FinCoNet</li><li>Dokumen untuk Dicatat/Diskusi/Persetujuan</li><li>Masalah Keuangan</li><li>Lainnya</li></ol>">
+                            <td style="text-align:center; white-space:nowrap;">120'</td>
+                            <td class="lang" data-en="<strong>Session for FinCoNet Members, regarding:</strong><ol style='padding-left:15px;'><li>Administrative issues</li><li>FinCoNet Elections</li><li>Documents for Noting/Discussion Approval Financial Issues</li><li>Others</li></ol>" data-id="<strong>Sesi untuk Anggota FinCoNet, tentang:</strong><ol style='padding-left:15px;'><li>Masalah Administrasi</li><li>Pemilihan FinCoNet</li><li>Dokumen untuk Dicatat/Diskusi Persetujuan Masalah Keuangan</li><li>Lainnya</li></ol>">
                                 <strong>Session for FinCoNet Members, regarding:</strong>
                                 <ol style="padding-left:15px;">
                                     <li>Administrative issues</li>
                                     <li>FinCoNet Elections</li>
-                                    <li>Documents for Noting/Discussion/Approval</li>
-                                    <li>Financial Issues</li>
+                                    <li>Documents for Noting/Discussion Approval Financial Issues</li>
                                     <li>Others</li>
                                 </ol>
                             </td>
@@ -1292,57 +1343,65 @@
                         </tr>
                         <tr>
                             <td>12:00-13:30</td>
+                            <td style="text-align:center; white-space:nowrap;">90'</td>
                             <td class="lang" data-en="Lunch" data-id="Makan Siang">Lunch</td>
                             <td class="lang" data-en="All AGM participants and organizing committee" data-id="Seluruh peserta AGM dan panitia penyelenggara">All AGM participants and organizing committee</td>
                             <td>Pala Restaurant, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>13:30-13:45</td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
                             <td class="lang" data-en="Opening remarks" data-id="Sambutan Pembukaan">Opening remarks</td>
                             <td class="lang" data-en="Chair, FinCoNet" data-id="Ketua, FinCoNet">Chair, FinCoNet</td>
                             <td>Candi Ballroom, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>13:45-14:00</td>
-                            <td class="lang" data-en="Welcome Address" data-id="Sambutan Selamat Datang">Welcome Address</td>
-                            <td class="lang" data-en="Deputy Commissioner, OJK Indonesia" data-id="Deputi Komisioner, OJK Indonesia">Deputy Commissioner, OJK Indonesia</td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
+                            <td class="lang" data-en="<strong>Welcome Address by Chief Executive of Market Conduct Supervision, Education, and Consumer Protection, Indonesia Financial Services Authority (OJK)</strong>" data-id="<strong>Sambutan Selamat Datang oleh Kepala Eksekutif Pengawas Perilaku Pelaku Usaha Jasa Keuangan, Edukasi, dan Perlindungan Konsumen, Otoritas Jasa Keuangan (OJK) Indonesia</strong>"><strong>Welcome Address by Chief Executive of Market Conduct Supervision, Education, and Consumer Protection, Indonesia Financial Services Authority (OJK)</strong></td>
+                            <td class="lang" data-en="Mr. Dicky Kartikoyono" data-id="Bapak Dicky Kartikoyono">Mr. Dicky Kartikoyono</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>14:00-14:20</td>
+                            <td style="text-align:center; white-space:nowrap;">20'</td>
                             <td class="lang" data-en="<strong>Update from secretariat FinCoNet:</strong><br>Joint work FinCoNet / Working Party on Financial Consumer Protection, Education and Inclusion / OECD/INFE and G20" data-id="<strong>Pembaruan dari sekretariat FinCoNet:</strong><br>Kerja sama FinCoNet / Kelompok Kerja Perlindungan, Pendidikan dan Inklusi Konsumen Keuangan / OECD/INFE dan G20">
                                 <strong>Update from secretariat FinCoNet:</strong><br>
                                 Joint work FinCoNet / Working Party on Financial Consumer Protection, Education and Inclusion / OECD/INFE and G20
                             </td>
-                            <td class="lang" data-en="Miles Larbey, Secretariat" data-id="Miles Larbey, Sekretariat">Miles Larbey, Secretariat</td>
+                            <td class="lang" data-en="Mr. Miles Larbey, Secretariat" data-id="Bapak Miles Larbey, Sekretariat">Mr. Miles Larbey, Secretariat</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>14:20-15:00</td>
+                            <td style="text-align:center; white-space:nowrap;">40'</td>
                             <td class="lang" data-en="<strong>FinCoNet Standing Committee 2:</strong><br>Oversight and Supervision of Debt Collection, Debt Advice and Debt Management Firms" data-id="<strong>Komite Tetap FinCoNet 2:</strong><br>Pengawasan Penagihan Utang, Saran Utang, dan Perusahaan Manajemen Utang">
                                 <strong>FinCoNet Standing Committee 2:</strong><br>
                                 Oversight and Supervision of Debt Collection, Debt Advice and Debt Management Firms
                             </td>
-                            <td class="lang" data-en="Kenneth Hui, SC2 Chair" data-id="Kenneth Hui, Ketua SC2">Kenneth Hui, SC2 Chair</td>
+                            <td class="lang" data-en="Mr. Kenneth Hui, SC2 Chair" data-id="Bapak Kenneth Hui, Ketua SC2">Mr. Kenneth Hui, SC2 Chair</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>15:00-15:45</td>
+                            <td style="text-align:center; white-space:nowrap;">45'</td>
                             <td class="lang" data-en="<strong>FinCoNet Standing Committee 3:</strong><br>Implications of Open Finance and Artificial Intelligence for Market Conduct Supervisors" data-id="<strong>Komite Tetap FinCoNet 3:</strong><br>Implikasi Open Finance dan Kecerdasan Buatan bagi Pengawas Perilaku Pasar">
                                 <strong>FinCoNet Standing Committee 3:</strong><br>
                                 Implications of Open Finance and Artificial Intelligence for Market Conduct Supervisors
                             </td>
-                            <td class="lang" data-en="Rosario Grasso, SC3 Chair" data-id="Rosario Grasso, Ketua SC3">Rosario Grasso, SC3 Chair</td>
+                            <td class="lang" data-en="Mr. Rosario Grasso, SC3 Chair" data-id="Bapak Rosario Grasso, Ketua SC3">Mr. Rosario Grasso, SC3 Chair</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>15:45-16:00</td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
                             <td class="lang" data-en="Coffee Break and Group Photo" data-id="Rehat Kopi dan Foto Bersama">Coffee Break and Group Photo</td>
-                            <td></td>
+                            <td class="lang" data-en="± 70 – 80 FinConet members, associates, and observers" data-id="± 70 – 80 Anggota, kolega, dan pengamat FinConet">± 70 – 80 FinConet members, associates, and observers</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>16:00-17:55</td>
+                            <td style="text-align:center; white-space:nowrap;">115'</td>
                             <td class="lang" data-en="<strong>FinCoNet Member Roundtable:</strong><br>Latest trends, issues and challenges relating to market conduct supervision" data-id="<strong>Meja Bundar Anggota FinCoNet:</strong><br>Tren terbaru, masalah, dan tantangan terkait pengawasan perilaku pasar">
                                 <strong>FinCoNet Member Roundtable:</strong><br>
                                 Latest trends, issues and challenges relating to market conduct supervision
@@ -1352,15 +1411,17 @@
                         </tr>
                         <tr>
                             <td>17:55-18:00</td>
+                            <td style="text-align:center; white-space:nowrap;">5'</td>
                             <td class="lang" data-en="Closing Remarks" data-id="Kata Penutup">Closing Remarks</td>
                             <td class="lang" data-en="Chair, FinCoNet" data-id="Ketua, FinCoNet">Chair, FinCoNet</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>18:00</td>
+                            <td rowspan="2" style="text-align:center; white-space:nowrap;">30'</td>
                             <td class="lang" data-en="End of Open Session Day 1" data-id="Sesi Terbuka Hari ke-1 Berakhir">End of Open Session Day 1</td>
                             <td></td>
-                            <td></td>
+                            <td>Candi Ballroom, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>18:30</td>
@@ -1370,7 +1431,8 @@
                         </tr>
                         <tr>
                             <td>19:00-21:00</td>
-                            <td class="lang" data-en="Dinner & Cultural Event hosted by FinCoNet" data-id="Makan Malam & Acara Budaya diselenggarakan oleh FinCoNet">Dinner & Cultural Event hosted by FinCoNet</td>
+                            <td style="text-align:center; white-space:nowrap;">120'</td>
+                            <td class="lang" data-en="Dinner hosted by FinCoNet" data-id="Makan Malam diselenggarakan oleh FinCoNet">Dinner hosted by FinCoNet</td>
                             <td></td>
                             <td>Eternity Chapel, Mulia Hotel</td>
                         </tr>
@@ -1378,9 +1440,8 @@
                 </table>
             </div>
 
-            <div class="event-notes-box lang" 
-                 data-en="<h4>Dinner - Day 1 | Hosted by FinCoNet</h4><p>FinCoNet will host a dinner for registered AGM participants on:</p><ul><li><strong>Date:</strong> Wednesday, 2 December 2026</li><li><strong>Time:</strong> 19:00-21:00</li><li><strong>Venue:</strong> Eternity Chapel, Mulia Resort</li><li><strong>Participants:</strong> Registered FinCoNet AGM participants</li><li><strong>Menu:</strong> International menu and open bar</li></ul><p><strong>Attendance at the dinner is strictly limited to registered participants.</strong></p>" 
-                 data-id="<h4>Makan Malam - Hari 1 | Diselenggarakan oleh FinCoNet</h4><p>FinCoNet akan mengadakan makan malam untuk peserta AGM yang terdaftar pada:</p><ul><li><strong>Tanggal:</strong> Rabu, 2 Desember 2026</li><li><strong>Waktu:</strong> 19:00-21:00</li><li><strong>Lokasi:</strong> Eternity Chapel, Mulia Resort</li><li><strong>Peserta:</strong> Peserta AGM FinCoNet terdaftar</li><li><strong>Menu:</strong> Menu internasional dan bar terbuka</li></ul><p><strong>Kehadiran di acara makan malam dibatasi hanya bagi peserta yang terdaftar.</strong></p>">
+            <div class="event-notes-box">
+                <div class="lang" data-en="<h4>Dinner - Day 1 | Hosted by FinCoNet</h4><p>FinCoNet will host a dinner for registered AGM participants on:</p><ul><li><strong>Date:</strong> Wednesday, 2 December 2026</li><li><strong>Time:</strong> 18:30-21:00</li><li><strong>Venue:</strong> Eternity Chapel, Mulia Resort</li><li><strong>Participants:</strong> Registered FinCoNet AGM participants</li><li><strong>Menu:</strong> International menu and open bar</li></ul><p><strong>Attendance at the dinner is strictly limited to registered participants.</strong></p>" data-id="<h4>Makan Malam - Hari 1 | Diselenggarakan oleh FinCoNet</h4><p>FinCoNet akan mengadakan makan malam untuk peserta AGM yang terdaftar pada:</p><ul><li><strong>Tanggal:</strong> Rabu, 2 Desember 2026</li><li><strong>Waktu:</strong> 19:00-21:00</li><li><strong>Lokasi:</strong> Eternity Chapel, Mulia Resort</li><li><strong>Peserta:</strong> Peserta AGM FinCoNet terdaftar</li><li><strong>Menu:</strong> Menu internasional dan bar terbuka</li></ul><p><strong>Kehadiran di acara makan malam dibatasi hanya bagi peserta yang terdaftar.</strong></p>">
                 <h4>Dinner - Day 1 | Hosted by FinCoNet</h4>
                 <p>FinCoNet will host a dinner for registered AGM participants on:</p>
                 <ul>
@@ -1391,6 +1452,11 @@
                     <li><strong>Menu:</strong> International menu and open bar</li>
                 </ul>
                 <p><strong>Attendance at the dinner is strictly limited to registered participants.</strong></p>
+                            </div>
+                <div class="venue-photos">
+                    <figure><img src="https://images.squarespace-cdn.com/content/v1/55a710b4e4b01296af10f544/1440658031663-OG3WESLSJF6091I8Z0YO/Eternity-Chapel-Exterior-1.jpg" alt="Eternity Chapel, Mulia Resort" loading="lazy" referrerpolicy="no-referrer"><figcaption>Eternity Chapel, Mulia Resort</figcaption></figure>
+                    <figure><img src="https://images.squarespace-cdn.com/content/v1/55a710b4e4b01296af10f544/1440658025432-43FFRLDFG2RX4L0KRE59/Eternity-Chapel-Exterior-3.jpg" alt="Eternity Chapel, Mulia Resort" loading="lazy" referrerpolicy="no-referrer"><figcaption>Eternity Chapel, Mulia Resort</figcaption></figure>
+                </div>
             </div>
         </div>
     </div>
@@ -1401,13 +1467,14 @@
             <button onclick="showHome()" class="back-btn lang" data-en="Back to Home" data-id="Kembali ke Beranda">
                 Back to Home
             </button>
-            <h1 class="lang" data-en="Main Event - Day 2" data-id="Acara Utama - Hari 2">Main Event - Day 2</h1>
+            <h1 class="lang" data-en="FinCoNet Annual General Meeting - Day 2" data-id="Rapat Umum Tahunan FinCoNet - Hari Ke-2">FinCoNet Annual General Meeting - Day 2</h1>
             <h2 class="lang" data-en="Thursday, December 3rd 2026" data-id="Kamis, 3 Desember 2026">Thursday, December 3rd 2026</h2>
             <div class="table-responsive">
                 <table>
                     <thead>
                         <tr>
                             <th class="lang" data-en="Time (WITA)" data-id="Waktu (WITA)">Time (WITA)</th>
+                            <th class="lang" data-en="Duration" data-id="Durasi">Duration</th>
                             <th class="lang" data-en="Agenda" data-id="Agenda">Agenda</th>
                             <th class="lang" data-en="Participants/PIC" data-id="Peserta/PIC">Participants/PIC</th>
                             <th class="lang" data-en="Location" data-id="Lokasi">Location</th>
@@ -1416,82 +1483,67 @@
                     <tbody>
                         <tr>
                             <td>09:15-10:15</td>
-                            <td class="lang" data-en="<strong>Meeting of FinCoNet Governing Council</strong>" data-id="<strong>Rapat Dewan Pengurus FinCoNet</strong>"><strong>Meeting of FinCoNet Governing Council</strong></td>
+                            <td style="text-align:center; white-space:nowrap;">60'</td>
+                            <td class="lang" data-en="Meeting of FinCoNet Governing Council" data-id="Rapat Dewan Pengurus FinCoNet">Meeting of FinCoNet Governing Council</td>
                             <td class="lang" data-en="Governing Council Members" data-id="Anggota Dewan Pengurus">Governing Council Members</td>
-                            <td>Parang Meeting Room, Apurva Kempinski</td>
+                            <td>Kawung Meeting Room, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>10:15-10:45</td>
+                            <td style="text-align:center; white-space:nowrap;">30'</td>
                             <td class="lang" data-en="Registration" data-id="Registrasi">Registration</td>
-                            <td class="lang" data-en="± 70 – 80 FinConet members, associates, and observers" data-id="± 70 – 80 Anggota, kolega, dan pengamat FinConet">± 70 – 80 FinConet members, associates, and observers</td>
-                            <td>Candi Ballroom, Apurva Kempinski</td>
+                            <td class="lang" data-en="± 70 – 80 FinConet members, associates, and observers" data-id="± 70 – 80 Anggota, kolega, dan pengamat FinConet" rowspan="7">± 70 – 80 FinConet members, associates, and observers</td>
+                            <td rowspan="4">Candi Ballroom, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>10:45-10:50</td>
+                            <td style="text-align:center; white-space:nowrap;">5'</td>
                             <td class="lang" data-en="<strong>Opening Remarks by FinCoNet</strong>" data-id="<strong>Sambutan Pembukaan oleh FinCoNet</strong>"><strong>Opening Remarks by FinCoNet</strong></td>
-                            <td></td>
-                            <td></td>
                         </tr>
                         <tr>
                             <td>10:50-11:35</td>
-                            <td class="lang" data-en="<strong>FinCoNet Standing Committee 4:</strong><br>Fundamentals of Market Conduct Supervision" data-id="<strong>Komite Tetap FinCoNet 4:</strong><br>Dasar-Dasar Pengawasan Perilaku Pasar">
-                                <strong>FinCoNet Standing Committee 4:</strong><br>
-                                Fundamentals of Market Conduct Supervision
-                            </td>
-                            <td></td>
-                            <td></td>
+                            <td style="text-align:center; white-space:nowrap;">45'</td>
+                            <td class="lang" data-en="<strong>FinCoNet Standing Committee 4:</strong><br>Fundamentals of Market Conduct Supervision" data-id="<strong>Komite Tetap FinCoNet 4:</strong><br>Dasar-Dasar Pengawasan Perilaku Pasar"><strong>FinCoNet Standing Committee 4:</strong><br>Fundamentals of Market Conduct Supervision</td>
                         </tr>
                         <tr>
                             <td>11:35-12:20</td>
-                            <td class="lang" data-en="<strong>FinCoNet Standing Committee 5:</strong><br>Implementation of the G20/OECD High-Level Principles on Financial Consumer Protection by Market Conduct Supervisors" data-id="<strong>Komite Tetap FinCoNet 5:</strong><br>Penerapan Prinsip Tingkat Tinggi G20/OECD tentang Perlindungan Konsumen Keuangan">
-                                <strong>FinCoNet Standing Committee 5:</strong><br>
-                                Implementation of the G20/OECD High-Level Principles on Financial Consumer Protection by Market Conduct Supervisors
-                            </td>
-                            <td></td>
-                            <td></td>
+                            <td style="text-align:center; white-space:nowrap;">45'</td>
+                            <td class="lang" data-en="<strong>FinCoNet Standing Committee 5:</strong><br>Implementation of the G20/OECD High-Level Principles on Financial Consumer Protection by Market Conduct Supervision" data-id="<strong>Komite Tetap FinCoNet 5:</strong><br>Implementasi Prinsip-Prinsip Tingkat Tinggi G20/OECD tentang Perlindungan Konsumen Keuangan oleh Pengawas Perilaku Pasar"><strong>FinCoNet Standing Committee 5:</strong><br>Implementation of the G20/OECD High-Level Principles on Financial Consumer Protection by Market Conduct Supervision</td>
                         </tr>
                         <tr>
                             <td>12:20-13:45</td>
+                            <td style="text-align:center; white-space:nowrap;">85'</td>
                             <td class="lang" data-en="Lunch" data-id="Makan Siang">Lunch</td>
-                            <td></td>
                             <td>Pala Restaurant, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>13:45-15:15</td>
-                            <td class="lang" data-en="<strong>FinCoNet Member Roundtable, cont.</strong>" data-id="<strong>Meja Bundar Anggota FinCoNet, lanj.</strong>"><strong>FinCoNet Member Roundtable, cont.</strong></td>
-                            <td></td>
-                            <td>Candi Ballroom, Apurva Kempinski</td>
+                            <td style="text-align:center; white-space:nowrap;">90'</td>
+                            <td class="lang" data-en="<strong>FinCoNet Member Roundtable, cont.</strong>" data-id="<strong>Meja Bundar Anggota FinCoNet, lanjutan</strong>"><strong>FinCoNet Member Roundtable, cont.</strong></td>
+                            <td rowspan="2">Candi Ballroom, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>15:15-15:30</td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
                             <td class="lang" data-en="Coffee Break" data-id="Rehat Kopi">Coffee Break</td>
-                            <td></td>
-                            <td></td>
                         </tr>
                         <tr>
                             <td>15:30-17:30</td>
-                            <td class="lang" data-en="<strong>Workshop: Industry Dialogue on Addressing Financial Hardship</strong><br>Panelists (FSPs):<ol style='padding-left:15px;'><li>PT Bank Rakyat Indonesia (Persero) Tbk (tbc)</li><li>PT Pegadaian (tbc)</li><li>PT Permodalan Nasional Madani (tbc)</li></ol>" data-id="<strong>Lokakarya: Dialog Industri untuk Mengatasi Kesulitan Keuangan</strong><br>Panelis (LJK):<ol style='padding-left:15px;'><li>PT Bank Rakyat Indonesia (Persero) Tbk (tbc)</li><li>PT Pegadaian (tbc)</li><li>PT Permodalan Nasional Madani (tbc)</li></ol>">
-                                <strong>Workshop: Industry Dialogue on Addressing Financial Hardship</strong><br>
-                                Panelists (FSPs):
-                                <ol style="padding-left: 15px;">
-                                    <li>PT Bank Rakyat Indonesia (Persero) Tbk (tbc)</li>
-                                    <li>PT Pegadaian (tbc)</li>
-                                    <li>PT Permodalan Nasional Madani (tbc)</li>
-                                </ol>
-                            </td>
-                            <td></td>
-                            <td></td>
+                            <td style="text-align:center; white-space:nowrap;">120'</td>
+                            <td class="lang" data-en="<strong>Workshop: Industry Dialogue on Addressing Financial Hardship</strong><br><br><strong>Moderator:</strong><br>Miles Larbey, Head of Financial Consumer Protection, Education &amp; Inclusion Unit, OECD<br><br><strong>Panelists (FSPs):</strong><ol style='padding-left:18px;margin-top:4px;'><li>Mr. Martin Lindsay, EGM Customer Service Direct, Commonwealth Bank Australia</li><li>Mr. Giles Dudley, GM Collections and Customer Assistance, Commonwealth Bank Australia</li><li>Mr. Martin King, GM Enterprise Programme Office, Bank of New Zealand</li><li>Ms. Lim Lee Lian (Lillian), Head, Customer Feedback and Resolution Management, Maybank</li><li>Ms. Dian Ayu Yustina, Department Head of Macroeconomic and Financial Market Research, PT Bank Mandiri (Persero) Tbk</li><li>Mr. Ismail Ilyas, Director of Risk Management, Legal and Compliance PT Pegadaian (Persero)</li></ol>" data-id="<strong>Lokakarya: Dialog Industri untuk Mengatasi Kesulitan Keuangan</strong><br><br><strong>Moderator:</strong><br>Miles Larbey, Head of Financial Consumer Protection, Education &amp; Inclusion Unit, OECD<br><br><strong>Panelis (LJK):</strong><ol style='padding-left:18px;margin-top:4px;'><li>Bapak Martin Lindsay, EGM Customer Service Direct, Commonwealth Bank Australia</li><li>Bapak Giles Dudley, GM Collections and Customer Assistance, Commonwealth Bank Australia</li><li>Bapak Martin King, GM Enterprise Programme Office, Bank of New Zealand</li><li>Ibu Lim Lee Lian (Lillian), Head, Customer Feedback and Resolution Management, Maybank</li><li>Ibu Dian Ayu Yustina, Department Head of Macroeconomic and Financial Market Research, PT Bank Mandiri (Persero) Tbk</li><li>Bapak Ismail Ilyas, Director of Risk Management, Legal and Compliance PT Pegadaian (Persero)</li></ol>"><strong>Workshop: Industry Dialogue on Addressing Financial Hardship</strong><br><br><strong>Moderator:</strong><br>Miles Larbey, Head of Financial Consumer Protection, Education &amp; Inclusion Unit, OECD<br><br><strong>Panelists (FSPs):</strong><ol style='padding-left:18px;margin-top:4px;'><li>Mr. Martin Lindsay, EGM Customer Service Direct, Commonwealth Bank Australia</li><li>Mr. Giles Dudley, GM Collections and Customer Assistance, Commonwealth Bank Australia</li><li>Mr. Martin King, GM Enterprise Programme Office, Bank of New Zealand</li><li>Ms. Lim Lee Lian (Lillian), Head, Customer Feedback and Resolution Management, Maybank</li><li>Ms. Dian Ayu Yustina, Department Head of Macroeconomic and Financial Market Research, PT Bank Mandiri (Persero) Tbk</li><li>Mr. Ismail Ilyas, Director of Risk Management, Legal and Compliance PT Pegadaian (Persero)</li></ol></td>
+                            <td class="lang" data-en="± 70 – 80 FinConet members, associates, and observers" data-id="± 70 – 80 Anggota, kolega, dan pengamat FinConet">± 70 – 80 FinConet members, associates, and observers</td>
+                            <td rowspan="3">Candi Ballroom, Apurva Kempinski</td>
                         </tr>
                         <tr>
                             <td>17:30-17:45</td>
-                            <td class="lang" data-en="Closing Remarks and next meeting" data-id="Kata Penutup dan pertemuan berikutnya">Closing Remarks and next meeting</td>
-                            <td></td>
-                            <td></td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
+                            <td class="lang" data-en="Closing Remarks by Deputy Commissioner of Market Conduct Supervision and Consumer Protection, Indonesia Financial Services Authority (OJK)" data-id="Sambutan Penutup oleh Deputi Komisioner Pengawasan Perilaku Pelaku Usaha Jasa Keuangan dan Perlindungan Konsumen, Otoritas Jasa Keuangan (OJK) Indonesia">Closing Remarks by Deputy Commissioner of Market Conduct Supervision and Consumer Protection, Indonesia Financial Services Authority (OJK)</td>
+                            <td class="lang" data-en="Mr. Djoko Kurnijanto" data-id="Bapak Djoko Kurnijanto">Mr. Djoko Kurnijanto</td>
                         </tr>
                         <tr>
                             <td>17:45</td>
+                            <td rowspan="2" style="text-align:center; white-space:nowrap;">45'</td>
                             <td class="lang" data-en="End of Annual General Meeting" data-id="Rapat Umum Tahunan Berakhir">End of Annual General Meeting</td>
-                            <td></td>
                             <td></td>
                         </tr>
                         <tr>
@@ -1501,18 +1553,62 @@
                             <td class="lang" data-en="Meeting Point:<br>Lobby Apurva Kempinski" data-id="Titik Kumpul:<br>Lobi Apurva Kempinski">Meeting Point:<br>Lobby Apurva Kempinski</td>
                         </tr>
                         <tr>
-                            <td>19:00-21:00</td>
-                            <td class="lang" data-en="Dinner & Cultural Event hosted by OJK" data-id="Makan Malam & Acara Budaya diselenggarakan oleh OJK">Dinner & Cultural Event hosted by OJK</td>
+                            <td colspan="5" class="lang" data-en="Working Lunch Meeting (Parallel with AGM)" data-id="Pertemuan Makan Siang Kerja (Paralel dengan AGM)" style="background:var(--secondary-color); color:#ffffff; text-align:center; font-weight:700; white-space:normal;">Working Lunch Meeting (Parallel with AGM)</td>
+                        </tr>
+                        <tr>
+                            <td>11:00-11:20</td>
+                            <td style="text-align:center; white-space:nowrap;">20'</td>
+                            <td class="lang" data-en="Registration" data-id="Registrasi">Registration</td>
+                            <td class="lang" data-en="<ol style='padding-left:18px;'><li>The Ministry of Foreign Affairs of The Republic of Indonesia</li><li>Indonesia Financial Services Authority (OJK)</li><li>Delegations from 14 FRONTIER+ member countries;</li><li>Representatives from non-member FRONTIER+ countries;</li><li>Representatives from UNODC, GASA, and Gates Foundation</li></ol>" data-id="<ol style='padding-left:18px;'><li>Kementerian Luar Negeri Republik Indonesia</li><li>Otoritas Jasa Keuangan (OJK) Indonesia</li><li>Delegasi dari 14 negara anggota FRONTIER+;</li><li>Perwakilan dari negara non-anggota FRONTIER+;</li><li>Perwakilan dari UNODC, GASA, dan Gates Foundation</li></ol>" rowspan="6"><ol style='padding-left:18px;'><li>The Ministry of Foreign Affairs of The Republic of Indonesia</li><li>Indonesia Financial Services Authority (OJK)</li><li>Delegations from 14 FRONTIER+ member countries;</li><li>Representatives from non-member FRONTIER+ countries;</li><li>Representatives from UNODC, GASA, and Gates Foundation</li></ol></td>
+                            <td rowspan="6">Parang Meeting Room, Apurva Kempinski</td>
+                        </tr>
+                        <tr>
+                            <td>11:20-11:30</td>
+                            <td style="text-align:center; white-space:nowrap;">10'</td>
+                            <td class="lang" data-en="Opening by Master of Ceremony" data-id="Pembukaan oleh Pembawa Acara">Opening by Master of Ceremony</td>
+                        </tr>
+                        <tr>
+                            <td>11:30-11:50</td>
+                            <td style="text-align:center; white-space:nowrap;">20'</td>
+                            <td class="lang" data-en="<strong>Keynote Speech by Mrs. Friderica Widyasari Dewi, Chairperson of the Board of Commissioners of Indonesia's Financial Services Authority (OJK)</strong>" data-id="<strong>Pidato Kunci oleh Ibu Friderica Widyasari Dewi, Ketua Dewan Komisioner Otoritas Jasa Keuangan (OJK) Indonesia</strong>"><strong>Keynote Speech by Mrs. Friderica Widyasari Dewi, Chairperson of the Board of Commissioners of Indonesia's Financial Services Authority (OJK)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>11:50-13:10</td>
+                            <td style="text-align:center; white-space:nowrap;">80'</td>
+                            <td class="lang" data-en="Cross-Border Online Scam Issues, delivered by <strong>Vice Minister of Foreign Affairs of Indonesia</strong>" data-id="Isu Penipuan Online Lintas Negara, disampaikan oleh <strong>Wakil Menteri Luar Negeri Republik Indonesia</strong>">Cross-Border Online Scam Issues, delivered by <strong>Vice Minister of Foreign Affairs of Indonesia</strong></td>
+                        </tr>
+                        <tr>
+                            <td>13:10-14:10</td>
+                            <td style="text-align:center; white-space:nowrap;">60'</td>
+                            <td class="lang" data-en="Discussion on the Global Scam Landscape and Cross-Border Scam Response Strategies <strong>Moderated by Mr. Arif Havas Oegroseno</strong>" data-id="Diskusi tentang Lanskap Penipuan Global dan Strategi Penanganan Penipuan Lintas Negara <strong>Dimoderatori oleh Bapak Arif Havas Oegroseno</strong>">Discussion on the Global Scam Landscape and Cross-Border Scam Response Strategies <strong>Moderated by Mr. Arif Havas Oegroseno</strong></td>
+                        </tr>
+                        <tr>
+                            <td>14:10-14:20</td>
+                            <td style="text-align:center; white-space:nowrap;">10'</td>
+                            <td class="lang" data-en="Wrap up and Closing" data-id="Penutup dan Kesimpulan">Wrap up and Closing</td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="lang" data-en="Dinner &amp; Cultural Event" data-id="Makan Malam &amp; Acara Budaya" style="background:var(--secondary-color); color:#ffffff; text-align:center; font-weight:700; white-space:normal;">Dinner &amp; Cultural Event</td>
+                        </tr>
+                        <tr>
+                            <td>18:00</td>
                             <td></td>
+                            <td class="lang" data-en="Assemble at the Meeting Point and Transfer to Dinner Venue" data-id="Berkumpul di Titik Pertemuan dan Pindah ke Lokasi Makan Malam">Assemble at the Meeting Point and Transfer to Dinner Venue</td>
+                            <td class="lang" data-en="± 120 All AGM participants, Working Lunch Meeting participants, and organizing committee" data-id="± 120 Seluruh peserta AGM, peserta Pertemuan Makan Siang Kerja, dan panitia penyelenggara" rowspan="2">± 120 All AGM participants, Working Lunch Meeting participants, and organizing committee</td>
+                            <td class="lang" data-en="Meeting Point:<br>Lobby Apurva Kempinski" data-id="Titik Kumpul:<br>Lobi Apurva Kempinski">Meeting Point:<br>Lobby Apurva Kempinski</td>
+                        </tr>
+                        <tr>
+                            <td>18:00-21:30</td>
+                            <td style="text-align:center; white-space:nowrap;">210'</td>
+                            <td class="lang" data-en="Dinner &amp; Cultural Event Hosted by Indonesia Financial Services Authority (OJK)" data-id="Makan Malam &amp; Acara Budaya diselenggarakan oleh Otoritas Jasa Keuangan (OJK) Indonesia">Dinner &amp; Cultural Event Hosted by Indonesia Financial Services Authority (OJK)</td>
                             <td>Eden Garden, Mulia Hotel</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="event-notes-box lang" 
-                 data-en="<h4>Dinner and Cultural Event - Day 2 | Hosted by OJK</h4><p>Otoritas Jasa Keuangan (OJK) will host a dinner and cultural event on:</p><ul><li><strong>Date:</strong> Thursday, 3 December 2026</li><li><strong>Time:</strong> 18:30–21:00</li><li><strong>Venue:</strong> Eden Garden, Mulia Resort</li><li><strong>Participants:</strong> Registered AGM participants, organising committee, and invited guests</li><li><strong>Menu:</strong> Indonesian cuisine</li></ul><p><strong>Attendance at dinner and cultural events is strictly limited to registered participants and invited guests.</strong></p>" 
-                 data-id="<h4>Makan Malam & Acara Budaya - Hari 2 | Diselenggarakan oleh OJK</h4><p>Otoritas Jasa Keuangan (OJK) akan menyelenggarakan makan malam dan acara budaya pada:</p><ul><li><strong>Tanggal:</strong> Kamis, 3 Desember 2026</li><li><strong>Waktu:</strong> 18:30–21:00</li><li><strong>Lokasi:</strong> Eden Garden, Mulia Resort</li><li><strong>Peserta:</strong> Peserta AGM, panitia penyelenggara, dan tamu undangan</li><li><strong>Menu:</strong> Hidangan Indonesia</li></ul><p><strong>Kehadiran pada acara makan malam ini dibatasi secara ketat hanya bagi peserta terdaftar dan tamu undangan.</strong></p>">
+            <div class="event-notes-box">
+                <div class="lang" data-en="<h4>Dinner and Cultural Event - Day 2 | Hosted by OJK</h4><p>Otoritas Jasa Keuangan (OJK) will host a dinner and cultural event on:</p><ul><li><strong>Date:</strong> Thursday, 3 December 2026</li><li><strong>Time:</strong> 18:30–21:00</li><li><strong>Venue:</strong> Eden Garden, Mulia Resort</li><li><strong>Participants:</strong> Registered AGM participants, organising committee, and invited guests</li><li><strong>Menu:</strong> Indonesian cuisine</li></ul><p><strong>Attendance at dinner and cultural events is strictly limited to registered participants and invited guests.</strong></p>" data-id="<h4>Makan Malam & Acara Budaya - Hari 2 | Diselenggarakan oleh OJK</h4><p>Otoritas Jasa Keuangan (OJK) akan menyelenggarakan makan malam dan acara budaya pada:</p><ul><li><strong>Tanggal:</strong> Kamis, 3 Desember 2026</li><li><strong>Waktu:</strong> 18:30–21:00</li><li><strong>Lokasi:</strong> Eden Garden, Mulia Resort</li><li><strong>Peserta:</strong> Peserta AGM, panitia penyelenggara, dan tamu undangan</li><li><strong>Menu:</strong> Hidangan Indonesia</li></ul><p><strong>Kehadiran pada acara makan malam ini dibatasi secara ketat hanya bagi peserta terdaftar dan tamu undangan.</strong></p>">
                 <h4>Dinner and Cultural Event - Day 2 | Hosted by OJK</h4>
                 <p>Otoritas Jasa Keuangan (OJK) will host a dinner and cultural event on:</p>
                 <ul>
@@ -1523,6 +1619,72 @@
                     <li><strong>Menu:</strong> Indonesian cuisine</li>
                 </ul>
                 <p><strong>Attendance at dinner and cultural events is strictly limited to registered participants and invited guests.</strong></p>
+                            </div>
+                <div class="venue-photos">
+                    <figure><img src="https://cdn.prod.website-files.com/6624ff6a5db57a668993dd5e/695cad0b227244a3bbe3d705_Ajengan%20at%20Mulia%20Bali%2006.webp" loading="lazy" referrerpolicy="no-referrer"><figcaption>Eden Garden, Mulia Resort</figcaption></figure>
+                    <figure><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGJ3j1QIyijjSpzYtsJ3sW52eBT-JtOaNFZv1R6NwVrW1TF9Badxy4T8Vh&s=10" alt="Eden Garden, Mulia Resort" loading="lazy" referrerpolicy="no-referrer"><figcaption>Eden Garden, Mulia Resort</figcaption></figure>
+                </div>
+                <h4 class="rundown-title lang" data-en="Dinner &amp; Cultural Event Rundown" data-id="Rundown Makan Malam &amp; Acara Budaya">Dinner &amp; Cultural Event Rundown</h4>
+                <div class="table-responsive rundown-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th class="lang" data-en="Time" data-id="Waktu">Time</th>
+                                <th class="lang" data-en="Duration" data-id="Durasi">Duration</th>
+                                <th class="lang" data-en="Agenda" data-id="Agenda">Agenda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>18:00-18:30</td>
+                                <td style="text-align:center; white-space:nowrap;">30'</td>
+                                <td class="lang" data-en="Guest arrival, welcome drinks, and artisan activities at Eden Terrace" data-id="Kedatangan tamu, minuman selamat datang, dan aktivitas kerajinan di Eden Terrace">Guest arrival, welcome drinks, and artisan activities at Eden Terrace</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>18:30-18:45</td>
+                                <td style="text-align:center; white-space:nowrap;">15'</td>
+                                <td class="lang" data-en="Opening by MC" data-id="Pembukaan oleh Pembawa Acara">Opening by MC</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>18:45-19:00</td>
+                                <td style="text-align:center; white-space:nowrap;">15'</td>
+                                <td class="lang" data-en="Welcome speech by Indonesia Financial Services Authority (OJK) Chairperson" data-id="Sambutan selamat datang oleh Ketua Otoritas Jasa Keuangan (OJK) Indonesia">Welcome speech by Indonesia Financial Services Authority (OJK) Chairperson</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>19:00-20:00</td>
+                                <td style="text-align:center; white-space:nowrap;">60'</td>
+                                <td class="lang" data-en="Dinner alongside with performances of Traditional Balinese Dances<ul><li>Sekar Jagat - 3 dancers (4 minutes)</li><li>Kebyar Duduk - 1 dancer (4-5 minutes)</li><li>Baris - 1 dancer (4 minutes)</li><li>Cendrawasih - 2 dancers (4 minutes)</li><li>Oleg Tamulilingan - 2 dancers (8 minutes)</li></ul>" data-id="Makan malam diiringi pertunjukan Tari Tradisional Bali<ul><li>Sekar Jagat - 3 penari (4 menit)</li><li>Kebyar Duduk - 1 penari (4-5 menit)</li><li>Baris - 1 penari (4 menit)</li><li>Cendrawasih - 2 penari (4 menit)</li><li>Oleg Tamulilingan - 2 penari (8 menit)</li></ul>">Dinner alongside with performances of Traditional Balinese Dances<ul><li>Sekar Jagat - 3 dancers (4 minutes)</li><li>Kebyar Duduk - 1 dancer (4-5 minutes)</li><li>Baris - 1 dancer (4 minutes)</li><li>Cendrawasih - 2 dancers (4 minutes)</li><li>Oleg Tamulilingan - 2 dancers (8 minutes)</li></ul></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>20:00-20:10</td>
+                                <td style="text-align:center; white-space:nowrap;">10'</td>
+                                <td class="lang" data-en="Social Dance (Ngibing) featuring 2 dancers" data-id="Tari Sosial (Ngibing) dengan 2 penari">Social Dance (Ngibing) featuring 2 dancers</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>20:10-20:30</td>
+                                <td style="text-align:center; white-space:nowrap;">20'</td>
+                                <td class="lang" data-en="Group photo" data-id="Foto bersama">Group photo</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>20:30-21:30</td>
+                                <td style="text-align:center; white-space:nowrap;">60'</td>
+                                <td class="lang" data-en="Guests continue enjoying dinner accompanied by traditional gamelan music" data-id="Tamu melanjutkan makan malam diiringi musik gamelan tradisional">Guests continue enjoying dinner accompanied by traditional gamelan music</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="advisory-box">
+                    <svg class="advisory-icon" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 2c-2 0-3.8 1-4.8 2.8L1.6 47.6C-.4 51 2 55 6 55h52c4 0 6.400-4 4.400-7.400L36.800 4.800C35.800 3 34 2 32 2z" fill="#c0392b"/><rect x="29" y="16" width="6" height="21" rx="3" fill="#fff"/><circle cx="32" cy="45" r="3.600" fill="#fff"/></svg>
+                    <div class="lang advisory-text" data-en="<em><strong>Footwear Advisory:</strong><br>Please note that the Dinner and Cultural Event will be held on natural grass and soil grounds at Eden Garden, Mulia Resort. For your comfort and safety, high heels are not recommended; flat shoes or block heels are advised.</em><hr><em><strong>Participants are kindly requested to confirm their attendance and any dietary restrictions during the registration process.</strong></em>" data-id="<em><strong>Saran Alas Kaki:</strong><br>Harap diperhatikan bahwa Makan Malam dan Acara Budaya akan diselenggarakan di atas area rumput dan tanah alami di Eden Garden, Mulia Resort. Demi kenyamanan dan keselamatan Anda, sepatu hak tinggi tidak disarankan; disarankan menggunakan sepatu datar atau hak balok.</em><hr><em><strong>Peserta dimohon untuk mengonfirmasi kehadiran serta pantangan makanan (jika ada) pada saat proses registrasi.</strong></em>"><em><strong>Footwear Advisory:</strong><br>Please note that the Dinner and Cultural Event will be held on natural grass and soil grounds at Eden Garden, Mulia Resort. For your comfort and safety, high heels are not recommended; flat shoes or block heels are advised.</em><hr><em><strong>Participants are kindly requested to confirm their attendance and any dietary restrictions during the registration process.</strong></em></div>
+                </div>
             </div>
         </div>
     </div>
@@ -1534,13 +1696,14 @@
             <button onclick="showHome()" class="back-btn lang" data-en="Back to Home" data-id="Kembali ke Beranda">
                 Back to Home
             </button>
-            <h1 class="lang" data-en="Main Event - Day 3" data-id="Acara Utama - Hari 3">Main Event - Day 3</h1>
-            <h2 class="lang" data-en="Friday, December 4th 2026 (International Seminar)" data-id="Jumat, 4 Desember 2026 (Seminar Internasional)">Friday, December 4th 2026 (International Seminar)</h2>
+            <h1 class="lang" data-en="FinCoNet/OJK International Seminar" data-id="Seminar Internasional FinCoNet/OJK">FinCoNet/OJK International Seminar</h1>
+            <h2 class="lang" data-en="Friday, December 4th 2026" data-id="Jumat, 4 Desember 2026">Friday, December 4th 2026</h2>
             <div class="table-responsive">
                 <table>
                     <thead>
                         <tr>
                             <th class="lang" data-en="Time (WITA)" data-id="Waktu (WITA)">Time (WITA)</th>
+                            <th class="lang" data-en="Duration" data-id="Durasi">Duration</th>
                             <th class="lang" data-en="Agenda" data-id="Agenda">Agenda</th>
                             <th class="lang" data-en="Participants/PIC" data-id="Peserta/PIC">Participants/PIC</th>
                             <th class="lang" data-en="Location" data-id="Lokasi">Location</th>
@@ -1548,72 +1711,70 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>08:30-09:00</td>
+                            <td>08:00-08:45</td>
+                            <td style="text-align:center; white-space:nowrap;">30'</td>
                             <td class="lang" data-en="Registration" data-id="Registrasi">Registration</td>
-                            <td class="lang" data-en="± 350 AGM participants, academician, associations, FSP, and other OJK’s stakeholders" data-id="± 350 Peserta AGM, akademisi, asosiasi, LJK, dan pemangku kepentingan OJK lainnya">± 350 AGM participants, academician, associations, FSP, and other OJK’s stakeholders</td>
-                            <td>Candi Ballroom, Apurva Kempinski</td>
+                            <td class="lang" data-en="±350 AGM participants, academician, associations, FSP, and other OJK’s stakeholders" data-id="±350 Peserta AGM, akademisi, asosiasi, LJK, dan pemangku kepentingan OJK lainnya" rowspan="6">±350 AGM participants, academician, associations, FSP, and other OJK’s stakeholders</td>
+                            <td rowspan="6">Candi Ballroom, Apurva Kempinski</td>
+                        </tr>
+                        <tr>
+                            <td>08:45-08:50</td>
+                            <td style="text-align:center; white-space:nowrap;">5'</td>
+                            <td class="lang" data-en="Opening MC" data-id="Pembukaan oleh Pembawa Acara">Opening MC</td>
+                        </tr>
+                        <tr>
+                            <td>08:50-09:00</td>
+                            <td style="text-align:center; white-space:nowrap;">10'</td>
+                            <td class="lang" data-en="Welcoming Traditional Dance" data-id="Tari Tradisional Penyambutan">Welcoming Traditional Dance</td>
                         </tr>
                         <tr>
                             <td>09:00-09:05</td>
-                            <td class="lang" data-en="<strong>Welcome remarks by Chair of FinCoNet</strong>" data-id="<strong>Sambutan oleh Ketua FinCoNet</strong>"><strong>Welcome remarks by Chair of FinCoNet</strong></td>
-                            <td></td>
-                            <td></td>                            
+                            <td style="text-align:center; white-space:nowrap;">5'</td>
+                            <td class="lang" data-en="<strong>Welcome remarks by FinCoNet Chair</strong>" data-id="<strong>Sambutan oleh Ketua FinCoNet</strong>"><strong>Welcome remarks by FinCoNet Chair</strong></td>
                         </tr>
                         <tr>
-                            <td>09:05-09:20</td>
-                            <td class="lang" data-en="<strong>Keynote Address by OJK Chairperson:</strong><br>Building Trust through Market Conduct Supervision" data-id="<strong>Pidato Utama oleh Ketua OJK:</strong><br>Membangun Kepercayaan melalui Pengawasan Perilaku Pasar">
-                                <strong>Keynote Address by OJK Chairperson:</strong><br>
-                                Building Trust through Market Conduct Supervision
-                            </td>
-                            <td></td>
-                            <td></td>
+                            <td>09:05-09:15</td>
+                            <td style="text-align:center; white-space:nowrap;">10'</td>
+                            <td class="lang" data-en="<strong>Keynote by OJK Chairperson: Building Trust through Market Conduct Supervision</strong>" data-id="<strong>Pidato Utama oleh Ketua OJK: Membangun Kepercayaan melalui Pengawasan Perilaku Pasar</strong>"><strong>Keynote by OJK Chairperson: Building Trust through Market Conduct Supervision</strong></td>
                         </tr>
                         <tr>
-                          <td>09:20-10:40</td>
-                          <td class="lang" data-en="<strong>Panel Discussion 1:</strong><br> Market Conduct Supervision in the Fight Against Financial Scams and Fraud<br>Moderator (tbc)<br>Panelists:<ol style='padding-left: 15px;'><li>Meta (tbc)</li><li>Deputy Minister of Foreign Affairs of Indonesia (tbc)</li></ol>" data-id="<strong>Diskusi Panel 1:</strong><br> Pengawasan Perilaku Pasar dalam Memerangi Penipuan Keuangan<br>Moderator (tbc)<br>Panelis:<ol style='padding-left: 15px;'><li>Meta (tbc)</li><li>Wakil Menteri Luar Negeri RI (tbc)</li></ol>">
-                              <strong>Panel Discussion 1:</strong><br> Market Conduct Supervision in the Fight Against Financial Scams and Fraud<br>
-                              <br>
-                              Moderator (tbc)<br>
-                              Panelists:
-                              <ol style="padding-left: 15px;">
-                                  <li>Meta (tbc)</li>
-                                  <li>Deputy Minister of Foreign Affairs of Indonesia (tbc)</li>
-                              </ol>
-                          </td>
-                          <td></td>
-                          <td></td>
+                            <td>09:15-10:22</td>
+                            <td style="text-align:center; white-space:nowrap;">67'</td>
+                            <td class="lang" data-en="<strong>Panel Discussion 1:<br>Market Conduct Supervision in the Fight Against Financial Scams and Fraud</strong><br><br><strong>Moderator:</strong><br>Matthew Soursourian, Senior Financial Consumer Protection Policy Specialist, OECD<br><br><strong>Panelists:</strong><ol style='padding-left:18px;margin-top:4px;'><li>Mr. Arif Havas Oegroseno, Vice Minister of Foreign Affairs, Indonesia</li><li>Ms. Charina De Vera-Yap, Managing Director, Consumer Financial Health and Empowerment Sub-Sector, Bangko Sentral ng Pilipinas (BSP)</li><li>Ms. Sally Marintan Hutapea, Department Head of Payment System Surveillance and Consumer Protection, Bank Indonesia</li><li>Ms. Clara Koh, Director of Public Policy for ASEAN, Meta APAC</li><li>Mr. Eliamringi Mandari, Regulatory Engagement Lead, Consumers International</li><li>Ms. Kate Tuckley, Head of Consumer Investments, Financial Conduct Authority (UK)</li></ol>" data-id="<strong>Diskusi Panel 1:<br>Pengawasan Perilaku Pasar dalam Memerangi Penipuan Keuangan</strong><br><br><strong>Moderator:</strong><br>Matthew Soursourian, Senior Financial Consumer Protection Policy Specialist, OECD<br><br><strong>Panelis:</strong><ol style='padding-left:18px;margin-top:4px;'><li>Bapak Arif Havas Oegroseno, Vice Minister of Foreign Affairs, Indonesia</li><li>Ibu Charina De Vera-Yap, Managing Director, Consumer Financial Health and Empowerment Sub-Sector, Bangko Sentral ng Pilipinas (BSP)</li><li>Ibu Sally Marintan Hutapea, Department Head of Payment System Surveillance and Consumer Protection, Bank Indonesia</li><li>Ibu Clara Koh, Director of Public Policy for ASEAN, Meta APAC</li><li>Bapak Eliamringi Mandari, Regulatory Engagement Lead, Consumers International</li><li>Ibu Kate Tuckley, Head of Consumer Investments, Financial Conduct Authority (UK)</li></ol>"><strong>Panel Discussion 1:<br>Market Conduct Supervision in the Fight Against Financial Scams and Fraud</strong><br><br><strong>Moderator:</strong><br>Matthew Soursourian, Senior Financial Consumer Protection Policy Specialist, OECD<br><br><strong>Panelists:</strong><ol style='padding-left:18px;margin-top:4px;'><li>Mr. Arif Havas Oegroseno, Vice Minister of Foreign Affairs, Indonesia</li><li>Ms. Charina De Vera-Yap, Managing Director, Consumer Financial Health and Empowerment Sub-Sector, Bangko Sentral ng Pilipinas (BSP)</li><li>Ms. Sally Marintan Hutapea, Department Head of Payment System Surveillance and Consumer Protection, Bank Indonesia</li><li>Ms. Clara Koh, Director of Public Policy for ASEAN, Meta APAC</li><li>Mr. Eliamringi Mandari, Regulatory Engagement Lead, Consumers International</li><li>Ms. Kate Tuckley, Head of Consumer Investments, Financial Conduct Authority (UK)</li></ol></td>
                         </tr>
                         <tr>
-                            <td>10:40-10:50</td>
-                            <td class="lang" data-en="Coffee Break" data-id="Rehat Kopi">Coffee Break</td>
+                            <td>10:22-10:25</td>
+                            <td style="text-align:center; white-space:nowrap;">3'</td>
+                            <td class="lang" data-en="Token of Appreciation for Panel 1 by OJK Chairperson" data-id="Penyerahan Cenderamata Panel 1 oleh Ketua OJK">Token of Appreciation for Panel 1 by OJK Chairperson</td>
                             <td></td>
                             <td></td>
                         </tr>
                         <tr>
-                            <td>10:50-12:10</td>
-                            <td class="lang" data-en="<strong>Panel Discussion 2:</strong><br> Supervision and Enforcement: Striking the Right Balance<br>Moderator (tbc)<br>Panelists:<ol style='padding-left: 15px;'><li>Department of Market Conduct Supervision, OJK</li><li>Bank Indonesia (tbc)</li></ol>" data-id="<strong>Diskusi Panel 2:</strong><br> Pengawasan dan Penegakan: Mencapai Keseimbangan yang Tepat<br>Moderator (tbc)<br>Panelis:<ol style='padding-left: 15px;'><li>Departemen Pengawasan Perilaku Pelaku Usaha Jasa Keuangan, OJK</li><li>Bank Indonesia (tbc)</li></ol>">
-                                <strong>Panel Discussion 2:</strong><br> Supervision and Enforcement: Striking the Right Balance<br>
-                                <br>
-                                Moderator (tbc)<br>
-                                Panelists:
-                                <ol style="padding-left: 15px;">
-                                    <li>Department of Market Conduct Supervision, OJK</li>
-                                    <li>Bank Indonesia (tbc)</li>
-                                </ol>
-                            </td>
+                            <td>10:25-10:40</td>
+                            <td style="text-align:center; white-space:nowrap;">15'</td>
+                            <td class="lang" data-en="Coffee Break and Group Photo (VIP, Moderator, Panelist, and FinCoNet Officials)" data-id="Rehat Kopi dan Foto Bersama (VIP, Moderator, Panelis, dan Pejabat FinCoNet)">Coffee Break and Group Photo (VIP, Moderator, Panelist, and FinCoNet Officials)</td>
                             <td></td>
                             <td></td>
                         </tr>
                         <tr>
-                            <td>12:10-12:15</td>
-                            <td class="lang" data-en="Closing remarks by OJK & Closing remarks by Vice Chair of FinCoNet" data-id="Kata Penutup oleh OJK & Wakil Ketua FinCoNet">Closing remarks by OJK & Closing remarks by Vice Chair of FinCoNet</td>
-                            <td></td>
-                            <td></td>
+                            <td>10:40-11:50</td>
+                            <td style="text-align:center; white-space:nowrap;">70'</td>
+                            <td class="lang" data-en="<strong>Panel Discussion 2:<br>Supervision and Enforcement: Striking the Right Balance</strong><br><br><strong>Moderator:</strong><br>Miles Larbey, Head of Financial Consumer Protection, Education &amp; Inclusion Unit, OECD<br><br><strong>Panelists:</strong><ol style='padding-left:18px;margin-top:4px;'><li>Ms. Rana Abu Naameh, Director General, Supervision and Enforcement, Financial Consumer Agency of Canada</li><li>Ms. Farzana Badat, Deputy Commissioner, Financial Sector Conduct Authority, South Africa</li><li>Mr. Nathan Bourne, Regional Commissioner and Senior Executive Leader, Australian Securities and Investments Commission (ASIC)</li><li>Mr. Djoko Kurnijanto, Deputy Commissioner of Market Conduct Supervision and Consumer Protection, Indonesia Financial Services Authority (OJK)</li><li>Mr. Gustavo Martins dos Santos, Head of the Conduct Supervision Department, Banco Central do Brasil</li></ol>" data-id="<strong>Diskusi Panel 2:<br>Pengawasan dan Penegakan: Mencapai Keseimbangan yang Tepat</strong><br><br><strong>Moderator:</strong><br>Miles Larbey, Head of Financial Consumer Protection, Education &amp; Inclusion Unit, OECD<br><br><strong>Panelis:</strong><ol style='padding-left:18px;margin-top:4px;'><li>Ibu Rana Abu Naameh, Director General, Supervision and Enforcement, Financial Consumer Agency of Canada</li><li>Ibu Farzana Badat, Deputy Commissioner, Financial Sector Conduct Authority, South Africa</li><li>Bapak Nathan Bourne, Regional Commissioner and Senior Executive Leader, Australian Securities and Investments Commission (ASIC)</li><li>Bapak Djoko Kurnijanto, Deputy Commissioner of Market Conduct Supervision and Consumer Protection, Indonesia Financial Services Authority (OJK)</li><li>Bapak Gustavo Martins dos Santos, Head of the Conduct Supervision Department, Banco Central do Brasil</li></ol>"><strong>Panel Discussion 2:<br>Supervision and Enforcement: Striking the Right Balance</strong><br><br><strong>Moderator:</strong><br>Miles Larbey, Head of Financial Consumer Protection, Education &amp; Inclusion Unit, OECD<br><br><strong>Panelists:</strong><ol style='padding-left:18px;margin-top:4px;'><li>Ms. Rana Abu Naameh, Director General, Supervision and Enforcement, Financial Consumer Agency of Canada</li><li>Ms. Farzana Badat, Deputy Commissioner, Financial Sector Conduct Authority, South Africa</li><li>Mr. Nathan Bourne, Regional Commissioner and Senior Executive Leader, Australian Securities and Investments Commission (ASIC)</li><li>Mr. Djoko Kurnijanto, Deputy Commissioner of Market Conduct Supervision and Consumer Protection, Indonesia Financial Services Authority (OJK)</li><li>Mr. Gustavo Martins dos Santos, Head of the Conduct Supervision Department, Banco Central do Brasil</li></ol></td>
+                            <td class="lang" data-en="±350 AGM participants, academician, associations, FSP, and other OJK’s stakeholders" data-id="±350 Peserta AGM, akademisi, asosiasi, LJK, dan pemangku kepentingan OJK lainnya" rowspan="4">±350 AGM participants, academician, associations, FSP, and other OJK’s stakeholders</td>
+                            <td rowspan="3">Candi Ballroom, Apurva Kempinski</td>
                         </tr>
                         <tr>
-                            <td>13:00</td>
-                            <td class="lang" data-en="End of Seminar and Lunch" data-id="Akhir Seminar dan Makan Siang">End of Seminar and Lunch</td>
+                            <td rowspan="2">11:50-12:05</td>
+                            <td rowspan="2" style="text-align:center; white-space:nowrap;">15'</td>
+                            <td class="lang" data-en="<strong>Closing remarks by Chief Executive of Market Conduct Supervision, Education, and Consumer Protection OJK</strong>" data-id="<strong>Sambutan penutup oleh Kepala Eksekutif Pengawas Perilaku Pelaku Usaha Jasa Keuangan, Edukasi, dan Perlindungan Konsumen OJK</strong>"><strong>Closing remarks by Chief Executive of Market Conduct Supervision, Education, and Consumer Protection OJK</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="lang" data-en="<strong>Closing remarks by Vice Chair of FinCoNet</strong>" data-id="<strong>Sambutan penutup oleh Wakil Ketua FinCoNet</strong>" style="text-align:left; white-space:normal; font-weight:400; color:var(--text-dark); background:transparent;"><strong>Closing remarks by Vice Chair of FinCoNet</strong></td>
+                        </tr>
+                        <tr>
+                            <td>12:05</td>
                             <td></td>
+                            <td class="lang" data-en="End of Seminar and Lunch" data-id="Seminar Berakhir dan Makan Siang">End of Seminar and Lunch</td>
                             <td>Pala Restaurant, Apurva Kempinski</td>
                         </tr>
                     </tbody>
@@ -2920,17 +3081,21 @@
     {id:'s6',  group:'ind',  name:'Giles Dudley',  title:'General Manager of Collectionns and Customer Assistance at Commonnwealth Bank of Australian', photo:'https://lh3.googleusercontent.com/d/1IjQY7_luSXZ3SMmRnjYJWtmxhNUUJ86b', bio:'Giles Dudley is the General Manager of Collections and Customer Assistance at Commonwealth Bank of Australia, where he leads collections, recoveries and financial hardship support functions.\n\nHe has significant experience in banking and financial services, with a particular focus on supporting customers experiencing financial difficulties and improving customer outcomes. His responsibilities also include supporting customers affected by financial abuse and domestic violence through specialised assistance programmes.\n\n Prior to joining Commonwealth Bank, Giles held various positions at RBS/NatWest in the United Kingdom. He is also involved in initiatives that promote financial wellbeing and provide sustainable solutions for customers facing financial hardship.'},
     {id:'s7',  group:'ind',  name:'Martin King',  title:'General Manager of The Enterprise Programme Office at Bank of New Zealand (BNZ)', photo:'https://lh3.googleusercontent.com/d/1wqkTPvA74DFtvZnjEeuoezzEC5npLf4k', bio:'Martin King is the General Manager of the Enterprise Programme Office at Bank of New Zealand (BNZ). \n\nHe has more than 25 years of experience in financial services across New Zealand and the United Kingdom. Prior to his current role, Martin led BNZ’s customer assistance and vulnerability functions, overseeing support for customers experiencing financial hardship, complaint resolution and other challenging circumstances. \n\n\Since November 2019, he has played a key role in strengthening BNZ’s approach to customer vulnerability and improving outcomes for customers. Before joining BNZ, he held similar leadership positions at Lloyds Banking Group and has contributed to various industry forums in the United Kingdom, New Zealand and internationally.'},
     {id:'s8',  group:'ind',  name:'Lim Lee Lian (Lillian)',  title:'Head of Customer Feedback and Resolution Management at Maybank', photo:'', bio:'Lim Lee Lian (Lillian) is the Head of Customer Feedback and Resolution Management at Maybank, where she leads the function responsible for managing customer feedback and complaints. \n\nHer area of responsibility focuses on customer complaint handling, resolution management and strengthening the bank’s approach to addressing customer concerns. Through this role, she contributes to enhancing customer experience, improving complaint resolution processes and promoting customer-centric service delivery within the banking sector.'},
-    {id:'s9',  group:'ind',  name:'Dian Ayu Yustina',  title:'Head of Macroeconomic and Financial Market Research at PT Bank Mandiri (Persero)', photo:'', bio:'Dian Ayu Yustina is a Senior Economist and currently serves as Head of Macroeconomic and Financial Market Research at PT Bank Mandiri (Persero) Tbk. She has extensive experience in economic research and financial market analysis, having previously served as an Economist at Bank Indonesia (2006 2011) and as an Economist and Bond Analyst at Bank Danamon (2012–2020) \n\nHer areas of expertise include macroeconomic analysis, foreign exchange and bond markets, and economic policy formulation. She holds a postgraduate degree in Economics and Finance from the University of Queensland, Australia, and a Bachelor’s degree in Economics from the University of Indonesia.'},   
-    {id:'s10', group:'ind',  name:'Ismail Ilyas',  title:'Director of Risk Management, Legal and Compliance at PT Pegadaian (Persero)', photo:'', bio:'Ismail Ilyas serves as Director of Risk Management, Legal and Compliance at PT Pegadaian (Persero), Indonesia’s state-owned pawnbroking and financial services company. Prior to his current appointment in 2025, he served as President Director of Dana Pensiun Pegadaian (Pegadaian Pension Fund).\n\nIn his current role, he is responsible for overseeing the company’s risk management framework, legal affairs, and regulatory compliance, while supporting the strengthening of corporate governance and institutional resilience.\n\nHe is an alumnus of Andalas University and has shared his professional experience and leadership insights with the academic community.'},   
-    {id:'s11', group:'p1',   name:'Matthew Soursourian ',  title:'Senior Financial Consumer Protection Policy Specialist, OECD', photo:'', bio:'Matthew Soursourian is a Senior Policy Analyst in the Capital Markets and Financial Institutions Division of the OECD Directorate for Financial and Enterprise Affairs. He has worked at the OECD on financial consumer protection since 2020. Prior to joining the OECD, he worked at the World Bank, the International Finance Corporation, the New York City Department of Consumer and Worker Protection, and the Federal Reserve Bank of San Francisco. He holds a bachelor’s degree from Brown University and a master’s degree from the School of Public and International Affairs at Princeton University.'},
-    {id:'s12', group:'p1',   name:'H.E. Arif Havas Oegroseno', title:'Vice Minister of Foreign Affairs, Indonesia', photo:'', bio:'H.E. Arif Havas Oegroseno has served as Vice Minister for Foreign Affairs since October 2024 as a member of the Red and White Cabinet under President Prabowo. Previously, he served as Indonesia’s Ambassador to Germany (2018–2024), Vice Minister at the Coordinating Ministry for Maritime Affairs and Investment (2015–2018), and Ambassador to Belgium, Luxembourg, and the European Union (2010–2015). \n\nVice Minister Havas is an alumnus of the Faculty of Law at Diponegoro University and a graduate of Harvard Law School. He has had a diplomatic career spanning over 30 years, with key assignments in Geneva and Lisbon. He served as Director General for Law and International Treaties (2008–2010) and Director for Political, Security, and Regional Agreements (2002–2008). In 2010, he became the first Indonesian to preside over the UNCLOS Conference at the United Nations. \n\nThroughout his career, he has led major negotiations on maritime boundaries, extradition, trade, and sustainable development, and was instrumental in developing Indonesia’s Ocean Policy and the Archipelagic and Island States (AIS) Forum. \n\nHe has received honorary medals from Belgium and serves on international law panels. A frequent lecturer, he has spoken at leading universities, including the Rhodes Academy of Oceans Law and Policy, as well as at major international conferences.'},
-    {id:'s13', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
-    {id:'s14', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
-    {id:'s15', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
-    {id:'s16', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
-    {id:'s17', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},    
-    {id:'s18', group:'p2',   name:'Speaker Name 11', title:'Department of Market Conduct Supervision, OJK', photo:'', bio:'Biography paragraph...'},
-    {id:'s19', group:'p2',   name:'Speaker Name 12', title:'Bank Indonesia', photo:'', bio:'Biography paragraph...'}
+    {id:'s9',  group:'ind',  name:'Dian Ayu Yustina',  title:'Head of Macroeconomic and Financial Market Research at PT Bank Mandiri (Persero)', photo:'https://lh3.googleusercontent.com/d/1QAbCBMaV_igaYnxPr1wgdw5rKH7XGIkl', bio:'Dian Ayu Yustina is a Senior Economist and currently serves as Head of Macroeconomic and Financial Market Research at PT Bank Mandiri (Persero) Tbk. She has extensive experience in economic research and financial market analysis, having previously served as an Economist at Bank Indonesia (2006 2011) and as an Economist and Bond Analyst at Bank Danamon (2012–2020) \n\nHer areas of expertise include macroeconomic analysis, foreign exchange and bond markets, and economic policy formulation. She holds a postgraduate degree in Economics and Finance from the University of Queensland, Australia, and a Bachelor’s degree in Economics from the University of Indonesia.'},   
+    {id:'s10', group:'ind',  name:'Ismail Ilyas',  title:'Director of Risk Management, Legal and Compliance at PT Pegadaian (Persero)', photo:'https://lh3.googleusercontent.com/d/11vG4Trvu8Ph1gjGNCcecXsLo0YV3rAA4', bio:'Ismail Ilyas serves as Director of Risk Management, Legal and Compliance at PT Pegadaian (Persero), Indonesia’s state-owned pawnbroking and financial services company. Prior to his current appointment in 2025, he served as President Director of Dana Pensiun Pegadaian (Pegadaian Pension Fund).\n\nIn his current role, he is responsible for overseeing the company’s risk management framework, legal affairs, and regulatory compliance, while supporting the strengthening of corporate governance and institutional resilience.\n\nHe is an alumnus of Andalas University and has shared his professional experience and leadership insights with the academic community.'},   
+    {id:'s11', group:'p1',   name:'Matthew Soursourian ',  title:'Senior Financial Consumer Protection Policy Specialist, OECD', photo:'https://lh3.googleusercontent.com/d/1aW_Pf1fpx9rjTxpdfPyb9rydjv_sv-Xy', bio:'Matthew Soursourian is a Senior Policy Analyst in the Capital Markets and Financial Institutions Division of the OECD Directorate for Financial and Enterprise Affairs. He has worked at the OECD on financial consumer protection since 2020. Prior to joining the OECD, he worked at the World Bank, the International Finance Corporation, the New York City Department of Consumer and Worker Protection, and the Federal Reserve Bank of San Francisco. He holds a bachelor’s degree from Brown University and a master’s degree from the School of Public and International Affairs at Princeton University.'},
+    {id:'s12', group:'p1',   name:'H.E. Arif Havas Oegroseno', title:'Vice Minister of Foreign Affairs, Indonesia', photo:'https://lh3.googleusercontent.com/d/14WUHivksnVTWWewbbYp3mEYWo81Wd-_A', bio:'H.E. Arif Havas Oegroseno has served as Vice Minister for Foreign Affairs since October 2024 as a member of the Red and White Cabinet under President Prabowo. Previously, he served as Indonesia’s Ambassador to Germany (2018–2024), Vice Minister at the Coordinating Ministry for Maritime Affairs and Investment (2015–2018), and Ambassador to Belgium, Luxembourg, and the European Union (2010–2015). \n\nVice Minister Havas is an alumnus of the Faculty of Law at Diponegoro University and a graduate of Harvard Law School. He has had a diplomatic career spanning over 30 years, with key assignments in Geneva and Lisbon. He served as Director General for Law and International Treaties (2008–2010) and Director for Political, Security, and Regional Agreements (2002–2008). In 2010, he became the first Indonesian to preside over the UNCLOS Conference at the United Nations. \n\nThroughout his career, he has led major negotiations on maritime boundaries, extradition, trade, and sustainable development, and was instrumental in developing Indonesia’s Ocean Policy and the Archipelagic and Island States (AIS) Forum. \n\nHe has received honorary medals from Belgium and serves on international law panels. A frequent lecturer, he has spoken at leading universities, including the Rhodes Academy of Oceans Law and Policy, as well as at major international conferences.'},
+    {id:'s13', group:'p1',   name:'Charina De Vera-Yap', title:'Managing Director, Consumer Financial Health and Empowerment Sub- Sector, Bangko Sentral ng Pilipinas (BSP)', photo:'https://lh3.googleusercontent.com/d/1KGRCOENcCi-rId96oPOkbFCcyA6pDPfV', bio:'Charina De Vera-Yap is the Managing Director of the Financial Inclusion and Consumer Empowerment Sub -sector (FINCESS), Regional Operations and Advocacy Sector of the Bangko Sentral ng Pilipinas (BSP) where she oversees the financial inclusion, consumer protection and market conduct and integrated economic and financial learning initiatives of the BSP. Prior to her designation as MD, she was the Director of the Consumer Protection and Market Conduct Office (CPMCO). CPMCO handles BSP’s consumer protection and market conduct work and programs. \n\nShe graduated from the University of the Philippines, with a Bachelor of Arts degree, major in Political Science. She holds a Bachelor of Laws degree from the Arellano Law School and a Master of Laws degree, Major in International Legal Studies, from Georgetown University Law Center, Washington DC.'},
+    {id:'s14', group:'p1',   name:'Sally Marintan Hutapea', title:'Department Head of Payment System Surveillance and Consumer Protection, Bank Indonesia', photo:'https://lh3.googleusercontent.com/d/1RWcoVWk-w0ptxdsUvxEGAc_GOewhpC2X', bio:'Sally Marintan Hutapea is currently the Head of the Payment System Surveillance and Consumer Protection Department (DSPK) at Bank Indonesia, a position she has held since June 2026. In this role, she leads the supervision of payment service providers, payment system infrastructure operators, and supporting institutions to ensure the safety, integrity, resilience, and efficiency of Indonesia’s payment system. She also oversees initiatives to strengthen consumer protection and financial literacy, enhance data-driven and risk-based supervision, and coordinate supervisory actions with domestic and international stakeholders. \n\nPrior to her current appointment, she held several senior leadership positions at Bank Indonesia. She served as Director and Group Head of the Legal Department (2025), leading legal advisory and regulatory drafting activities across monetary policy, macroprudential policy, and payment systems. In 2024, she led the Department of Payment System Operation, focusing on payment system digitalisation, interoperability, interconnection, and operational resilience. From 2021 to 2023, she served as Director and Group Head of the Department of Macroprudential Policy, contributing to financial stability assessments and macroprudential policy formulation. \n\nShe also served as Director of the Department of Financial System Surveillance from 2021 to 2022, providing strategic advisory on financial system monitoring and supervisory policy development. Her extensive professional experience encompasses payment system operations and supervision, consumer protection, legal and regulatory affairs, macroprudential policy, and financial system surveillance. She holds a Master of Economics from the University of Western Australia, Australia (2003).'},
+    {id:'s15', group:'p1',   name:'Clara Koh', title:'Director of Public Policy for ASEAN, Meta APAC', photo:'https://lh3.googleusercontent.com/d/1nnofv_zlgRZiozrGce0K0IgK0ba0Yngk', bio:'Clara Koh is Director of Public Policy for ASEAN, Meta APAC (formerly Facebook) where she leads engagement with government and other stakeholders around policy and programs related to technology, the economy and society. She is also a member of Singapore’s Media Literacy Council. Prior to this, Clara was at Brunswick Group, a strategic advisory firm specializing in business-critical communications, and the Country Director of Singapore at Vriens & Partners, a Southeast Asia-focused political risk and government relations advisory firm. Clara began her career with the Singapore Foreign Service, where she spent over 6 years helping to manage Singapore’s relations with Indonesia, Thailand and the United States. In that time, Clara served as First Secretary at Singapore’s embassy in Washington, DC.'},
+    {id:'s16', group:'p1',   name:'Eliamringi Mandari', title:'Regulatory Engagement Lead for Consumers International’s Fair Digital Finance Programme', photo:'https://lh3.googleusercontent.com/d/1LuBNgaTSVxTjN-vGOr_lB1WKIbg_ME2V', bio:'Eliamringi Mandari is Regulatory Engagement Lead for Consumers International’s Fair Digital Finance Programme, where he leads engagement with regulators, policymakers and consumer organisations on digital financial services, including scams and fraud, consumer redress, price transparency, data protection and instant payment systems. \n\nHe brings more than 25 years of experience in financial-sector policy, regulation and payment systems. Before joining Consumers International, he worked with UNCDF on remittances, digital finance and regulatory reform across Africa, and previously spent over two decades at the Bank of Tanzania, including work on payment systems oversight, financial inclusion and financial-sector supervision. \n\nHis current work focuses on strengthening consumer protection as digital financial services expand, with  particular emphasis on practical regulatory responses to emerging consumer risks.'},
+    {id:'s17', group:'p1',   name:'Kate Tuckley', title:'Head of Consumer Investments, Financial Conduct Authority (UK)', photo:'https://lh3.googleusercontent.com/d/1jj02K4MznGqxCdluTVOCVr5LAmuA6QWp', bio:'Kate Tuckley is the Head of Department – Consumer Investments at the Financial Conduct Authority United Kingdom. Prior to joining the FCA in 2010 Kate worked as a lawyer specialising in financial services litigation in private practice. She has spent the majority of her career at the FCA working in Retail Enforcement and leading the relationship management and strategy team overseeing referrals to Enforcement. She is an experienced Head of Department having set up an Enforcement Department with a specific focus on Interventions and Threshold Conditions before leading an Investigation Department running some of the FCA’s most high profile, complex investigations. \n\nIn 2022 she moved to Supervision and since then has headed up the Consumer Investments Department responsible for Investment Platforms, SIPP Operators, P2P and Crowdfunders as well as proactive teams that lead thematic projects, multi-firm work and complex case work with a specific focus on Financial Crime and Consumer Duty.'},    
+    {id:'s18', group:'p2',   name:'Miles Larbey', title:'Head of Financial Consumer Protection, Education & Inclusion Unit, OECD', photo:'https://lh3.googleusercontent.com/d/1MjMG1UkEI5IXiNhBnrQfpP1OlqQVRe0J', bio:'Miles Larbey is the Head of Financial Consumer Protection, Education and Inclusion at the OECD. In this role, he is responsible for the OECD’s work on international financial consumer protection policy and supporting the Task Force on Financial Consumer Protection and FinCoNet, a network of market conduct supervisors. Particular areas of focus include the impact of digitalisation and technological advances, consumer vulnerability and financial well-being, demographic changes, financial inclusion and the opportunities and risks for consumers associated with sustainable finance. \n\nBefore his role at the OECD, Miles held positions as Senior Executive Leader for Financial Capability at the Australian Securities and Investments Commission, was the General Manager of the Investor Education Centre in Hong Kong and worked on consumer protection and law reform at the Financial Conduct Authority in the UK.'},
+    {id:'s19', group:'p2',   name:'Rana Abu Naameh', title:'Director General, Supervision and Enforcement, Financial Consumer Agency of Canada', photo:'https://lh3.googleusercontent.com/d/14olzmy6Rv4PC06wrJ7vnylfw1Mu52ur-', bio:'Rana Abu Naameh is the Director General of Supervision and Enforcement at the Financial Consumer Agency of Canada (FCAC). Prior to joining FCAC in 2021, Rana held a number of positions with Office of the Superintendent of Bankruptcy, including Deputy Director and acting Regional Director. Rana was also a Senior Advisor at Canada Economic Development for Quebec Regions (CED). Prior to joining public service, Rana worked in financial services in Halifax and Montreal. She has an MBA from HEC (Montreal) and a bachelor’s in international development from Dalhousie University.'},
+    {id:'s20', group:'p2',   name:'Farzana Badat', title:'Deputy Commissioner, Financial Sector Conduct Authority, South Africa', photo:'https://lh3.googleusercontent.com/d/1gaoqsXquESWjHVFUip9uSeKDr8f4ydrX', bio:'Farzana Badat is Deputy Commissioner at the Financial Sector Conduct Authority (FSCA), the dedicated market conduct and market integrity regulator for South Africa’s financial system. She was appointed by the Minister of Finance on 1 December 2021 and is part of the Executive Committee responsible for the overall policy direction, strategic oversight and operational management of the FSCA. She Chairs the FSCA’s Strategic Management and Digital Transformation Committees and represents the FSCA on various international standard setting and collaboration forums. \n\nShe is Co-Chair of the International Association of Insurance Supervisors’ (IAIS) Standards and Supervisory Practices Committee, with a particular focus on global standard setting, supervisory capacity building and implementation support for Emerging Markets and Developing Economies. She also sits on the Executive Committee of the IAIS and the Governing Council of the International Financial Consumer Protection Network (FinCoNet) and is a member of the IAIS’ Implementation Assessment Committee. \n\nFarzana graduated summa cum laude with a Law degree from the University of Natal-Durban in South Africa, holds a Master of Laws degree in International Law from the University of Michigan Law School in Ann Arbor, USA, and completed her Master of Laws coursework in Human Rights and Constitutional Litigation, Internet, E-commerce and Technology Law and Bioethics at the University of KwaZulu Natal in South Africa. She also completed a senior executive program aimed at designing effective leadership and competitive corporate strategies to drive regional and international growth for African and other emerging markets, at Harvard Business School in Boston, USA.'},
+    {id:'s21', group:'p2',   name:'Nathan Bourne', title:'Regional Commissioner and Senior Executive Leader, Australian Securities and Investments Commision (ASIC)', photo:'https://lh3.googleusercontent.com/d/16aiYNi-PP4XtYaOo8VHyDYSHNbDquzEc', bio:'Nathan Bourne leads ASIC’s Credit, Payments, General Insurance and Indigenous Outreach Program team and is the Regional Commissioner for ASIC’s New South Wales Office. Nathan’s team has primary responsibility for the supervision of general insurance providers, credit intermediaries (including mortgage brokers), consumer and small business credit, and electronic payments. He also oversees ASIC’s Indigenous Outreach Program. Previously, Nathan was ASIC’s Senior Executive Leader in Markets. \n\nNathan has more than 20 years of experience in financial markets, regulation and public policy. Nathan was a Director in Wholesale Compliance at the National Australia Bank. He has also held roles at the Reserve Bank of Australia, the Australian Treasury, the UK Financial Conduct Authority and Mitsubishi UFJ Securities in London. Nathan holds a Bachelor of Economics (Honours) and a Graduate Diploma in Applied Finance and Investment.'},
+    {id:'s22', group:'p2',   name:'Djoko Kurnijanto', title:'Deputy Commissioner of Market Conduct Supervision and Consumer Protection, Indonesia Financial Services Authority (OJK', photo:'https://lh3.googleusercontent.com/d/1XFk3UYBREOIqPki-9AmOVJ_bAj9EHm4k', bio:'Djoko Kurnijanto is the Deputy Commissioner for Market Conduct Supervision and Consumer Protection at Indonesia’s Financial Services Authority (OJK). \n\nPrior to his appointment in this role, Djoko served Head of the Department of Regulation and Licensing for Financial Sector Technology Innovation and Crypto Assets from 2023 to 2025. With over 10 years of experience at OJK, he has played a key role in banking, international issues, and digital finance innovations. Djoko holds a Bachelor’s degree in Accounting from the University of Airlangga and a Master of Commerce from Wollongong University in Australia.'},
+    {id:'s23', group:'p2',   name:'Gustavo Martins dos Santos', title:'Head of the Conduct Supervision Department, Banco Central do Brasil', photo:'https://lh3.googleusercontent.com/d/1dE6n0hY4e5J6rNsFNUIRLE3RQmacp3c2', bio:'Gustavo Martins dos Santos is Head of the Conduct Supervision Department at the Central Bank of Brazil, where he oversees financial consumer protection (FCP), anti-money laundering and counter-terrorist and proliferation financing (AML/CFT/CPF), and fraud prevention. With 20 years of experience at the Central Bank, his career has also covered prudential supervision, financial system monitoring, and the supervision of banking and non-banking institutions. Before joining the Central Bank, he worked in risk management at Brazilian public bank and as an external auditor at PwC.'}
   ];
 
   const BIO_BLOCKS = [
