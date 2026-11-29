@@ -725,6 +725,56 @@
             .footer-content-wrapper { flex-direction: column; }
         }
 
+        /* ================= GENERAL INFO 2 KOLOM + SPEAKERS ================= */
+        .general-grid { display:grid; grid-template-columns: 1fr 1.1fr; gap:48px; max-width:none; margin:0; align-items:start; }
+        .general-title { color:var(--primary-color); font-size:clamp(1.6rem,2.8vw,2.1rem); font-weight:700; letter-spacing:-0.015em; text-align:left; margin-bottom:8px; }
+        .general-sub { color:var(--secondary-color); font-size:1.05rem; font-weight:400; margin-top:0; margin-bottom:18px; text-align:left; }
+        .general-text { color:#515154; font-size:1rem; line-height:1.7; text-align:left; }
+        
+        .general-heading { color:var(--primary-color); font-size:clamp(1.4rem,2.4vw,1.9rem); font-weight:700; line-height:1.3; margin-bottom:20px; letter-spacing:-0.015em; text-align:left; }
+        .general-left strong { display:block; color:var(--secondary-color); font-size:1.02rem; margin-bottom:6px; }
+        .general-left p { color:#515154; font-size:1rem; line-height:1.7; text-align:left; }
+        .general-left p.general-sub { color:var(--secondary-color); font-size:1.05rem; font-weight:400; line-height:1.5; }
+        .compact-accordion { max-width:none; margin:0; gap:2px; }
+        .compact-accordion .bento-item { background:transparent; border:none; box-shadow:none; border-radius:var(--radius-md); padding:12px 16px; cursor:pointer; }
+        .compact-accordion .bento-item:hover { background:rgba(25,133,161,0.07); transform:none; box-shadow:none; }
+        .compact-accordion .bento-item.open { background:rgba(25,133,161,0.05); }
+        .compact-accordion .bento-header { font-size:0.95rem; }
+        .compact-accordion .bento-content { margin-top:8px; font-size:0.9rem; padding-left:44px; }
+        @media (max-width:900px){ .general-grid{ grid-template-columns:1fr; gap:24px; } }
+
+        .speaker-card { cursor:pointer; }
+        .speaker-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+        .speaker-card { position:relative; height:450px; }
+        .speaker-card .slider-card-img-wrapper { height:100%; background:#e9eef2; }
+        .speaker-card img { object-position:top center; }
+        .speaker-card .slider-card-content { position:absolute; left:0; right:0; bottom:0; height:130px; padding:46px 18px 14px; flex-grow:0; justify-content:flex-start;
+            background:linear-gradient(to top, rgba(15,31,61,0.75) 0%, rgba(15,31,61,0.35) 55%, rgba(15,31,61,0) 100%);
+            backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            -webkit-mask-image:linear-gradient(to top, #000 55%, transparent 100%); mask-image:linear-gradient(to top, #000 55%, transparent 100%); }
+        .speaker-card h3 { font-size:1.05rem; margin-bottom:2px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .speaker-card p { margin-bottom:0; font-size:0.85rem; color:rgba(255,255,255,0.92); flex-grow:0; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .bio-group-title { color:var(--primary-color); font-size:1.5rem; font-weight:700; text-align:left; margin:40px 0 4px; }
+        .bio-group-sub { color:var(--secondary-color); font-size:1rem; margin-bottom:8px; }
+        .bio-panel-title { color:var(--primary-color); font-size:0.875rem; font-weight:600; margin:28px 0 4px; padding:10px 16px; background:var(--bg-light); border-radius:var(--radius-sm); }
+        .bio-row { display:grid; grid-template-columns:200px 1fr; column-gap:28px; padding:28px 0; border-bottom:1px solid var(--border-color); }
+        .bio-row:last-child { border-bottom:none; }
+        .bio-head { display:contents; }
+        .bio-row img { grid-column:1; grid-row:1 / span 2; width:200px; height:250px; object-fit:cover; object-position:top; border-radius:var(--radius-md); background:#e9eef2; }
+        .bio-id { grid-column:2; grid-row:1; }
+        .bio-body { grid-column:2; grid-row:2; min-width:0; }
+        .bio-id h3 { color:var(--primary-color); font-size:1.3rem; margin-bottom:2px; }
+        .bio-id .bio-title { color:var(--secondary-color); font-weight:500; font-size:0.92rem; margin-bottom:12px; }
+        .bio-body p { color:#424245; font-size:0.875rem; line-height:1.7; text-align:justify; text-justify:inter-word; text-align-last:left; hyphens:none; -webkit-hyphens:none; text-indent:0; margin-bottom:10px; }
+        .bio-body p:last-child { margin-bottom:0; }
+        @media (max-width:700px){
+            .bio-row { display:block; padding:22px 0; }
+            .bio-head { display:flex; align-items:center; gap:16px; margin-bottom:16px; }
+            .bio-row img { width:110px; height:auto; aspect-ratio:4/5; border-radius:12px; flex-shrink:0; }
+            .bio-id h3 { font-size:1.1rem; }
+            .bio-id .bio-title { margin-bottom:0; }
+        }
+
         /* ================= 12. TAMBAHAN UNTUK GITHUB PAGES ================= */
         html { scroll-behavior: smooth; scroll-padding-top: 80px; }
         .info-card.open .bento-content { display: block; }
@@ -739,8 +789,8 @@
     <!-- ================= SHARED HEADER ================= -->
     <header class="main-header">
         <a onclick="showHome()" class="logo-group">
-          <img src="https://drive.google.com/thumbnail?id=1ITsLBB75-Cr0XKoSOclRXMFBbcRk0F1J&sz=w100" alt="OJK Logo" class="logo">
-          <img src="https://drive.google.com/thumbnail?id=1jnDlOEgIkOIJl0yhLXHKFbGl7uHLxyL-&sz=w100" alt="FinConet Logo" class="logo">
+          <img src="https://lh3.googleusercontent.com/d/1ITsLBB75-Cr0XKoSOclRXMFBbcRk0F1J=w200?authuser=0" alt="OJK Logo" class="logo">
+          <img src="https://drive.google.com/thumbnail?id=1jnDlOEgIkOIJl0yhLXHKFbGl7uHLxyL-&sz=w200" alt="FinCoNet Logo" class="logo">
         </a>
         
         <div class="menu-wrapper" id="nav-wrapper">
@@ -816,7 +866,7 @@
         
         <!-- HERO SECTION -->
         <section id="home" class="hero">
-            <h1 class="lang animate-on-scroll" data-en="2026 FinCoNet Annual General Meeting & International Seminar" data-id="Pertemuan Umum Tahunan & Seminar Internasional FinCoNet 2026">2026 FinCoNet Annual General Meeting and International Seminar</h1>
+            <h1 class="lang animate-on-scroll" data-en="2026 FinCoNet Annual General Meeting & International Seminar" data-id="Pertemuan Umum Tahunan & Seminar Internasional FinCoNet 2026">2026 FinCoNet Annual General Meeting & International Seminar</h1>
             <p class="lang animate-on-scroll delay-1" data-en="2-4 December 2026 | Bali, Indonesia" data-id="2-4 Desember 2026 | Bali, Indonesia">2-4 December 2026 | Bali, Indonesia</p>
         </section>
 
@@ -849,17 +899,22 @@
                         
                         <!-- Day 2 Card -->
                         <div class="bento-item info-card animate-on-scroll delay-2">
-                            <!-- Pindahkan onclick ke sini dan gunakan this.parentElement -->
                             <div class="bento-header" onclick="toggleInfo(this.parentElement)">
-                                <span class="lang" data-en="2. Language & Dress Code" data-id="2. Bahasa & Aturan Berpakaian">2. Language & Dress Code</span> 
+                                <span class="lang" data-en="2. Language & Dress Code" data-id="2. Bahasa & Aturan Berpakaian">2. Language & Dress Code</span>
                                 <svg class="toggle-icon" viewBox="0 0 12 8"><path d="M1.5 1.75L6 6.25L10.5 1.75"/></svg>
                             </div>
-                            <div class="bento-content lang" 
-                                data-en="<ul><li>Working Language: English.</li><li>Dress Code: Smart Casual (International Seminar) / Smart casual attire (Cultural/social events).</li></ul>" 
-                                data-id="<ul><li>Bahasa: Inggris.</li><li>Pakaian: Bebas Rapi / Pakaian Tradisional Nasional untuk Acara Budaya/Sosial.</li></ul>">
+                            <div class="bento-content lang"
+                                data-en="<ul><li>Working Language: English</li><li>Dress Code:<ol style='padding-left:18px;margin-top:8px;'><li>Annual General Meeting: Business Attire</li><li>Cultural/Social events: Smart casual attire &amp; comfortable footwear is recommended</li><li>International Seminar: Business Attire/Wastra Nusantara</li></ol></li></ul>"
+                                data-id="<ul><li>Bahasa Kerja: Inggris</li><li>Aturan Berpakaian:<ol style='padding-left:18px;margin-top:8px;'><li>Rapat Umum Tahunan: Pakaian Bisnis</li><li>Acara Budaya/Sosial: Pakaian smart casual &amp; disarankan alas kaki yang nyaman</li><li>Seminar Internasional: Pakaian Bisnis/Wastra Nusantara</li></ol></li></ul>">
                                 <ul>
-                                    <li>Working Language: English.</li>
-                                    <li>Dress Code: Smart Casual (International Seminar) / Smart casual attire (Cultural/social events).</li>
+                                    <li>Working Language: English</li>
+                                    <li>Dress Code:
+                                        <ol style="padding-left:18px;margin-top:8px;">
+                                            <li>Annual General Meeting: Business Attire</li>
+                                            <li>Cultural/Social events: Smart casual attire &amp; comfortable footwear is recommended</li>
+                                            <li>International Seminar: Business Attire/Wastra Nusantara</li>
+                                        </ol>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -941,19 +996,32 @@
             </div>
         </section>
 
+        <!-- SECTION: SPEAKERS -->
+        <section id="speakers" style="background:#fbfbfd;">
+            <h2 class="section-title animate-on-scroll lang" data-en="Speakers" data-id="Pembicara">Speakers</h2>
+            <p class="section-subtitle animate-on-scroll lang" data-en="FinCoNet Annual General Meeting & International Seminar Speaker Biographies" data-id="Biografi Pembicara Pertemuan Umum Tahunan & Seminar Internasional FinCoNet">FinCoNet Annual General Meeting & International Seminar Speaker Biographies</p>
+            <div class="slider-wrapper-outer animate-on-scroll">
+                <div class="slider-track-container" id="spkContainer">
+                    <div class="slider-track" id="spkTrack"></div>
+                </div>
+                <div class="slider-controls" style="justify-content:flex-end;">
+                    <div class="slider-controls-buttons">
+                        <button class="slider-btn" onclick="spkPrev()" title="Previous"><svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg></button>
+                        <button class="slider-btn" onclick="spkNext()" title="Next"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- SECTION: GENERAL INFORMATION -->
         <section id="general-info">
-            <h2 class="section-title lang animate-on-scroll" data-en="General Information" data-id="Informasi Umum">General Information</h2>
-            <p class="section-subtitle lang animate-on-scroll" data-en="Essential Information for Visiting Indonesia" data-id="Informasi Penting untuk Berkunjung ke Indonesia">Essential Information for Visiting Indonesia</p>
-            
-            <div class="text-block-center animate-on-scroll">
-                <strong class="lang" data-en="About Nusa Dua" data-id="Tentang Nusa Dua">About Nusa Dua</strong><br>
-                <span class="lang" data-en="Nusa Dua is a secure and well-managed tourism complex in Bali, offering international-standard hotels, beaches, conference facilities, and cultural experiences. It is widely used for international meetings and high-level events." data-id="Nusa Dua adalah kompleks pariwisata yang aman dan terkelola dengan baik di Bali, menawarkan hotel bertaraf internasional, pantai, fasilitas konferensi, dan pengalaman budaya. Area ini sering digunakan untuk pertemuan internasional dan acara tingkat tinggi.">
-                    Nusa Dua is a secure and well-managed tourism complex in Bali, offering international-standard hotels, beaches, conference facilities, and cultural experiences. It is widely used for international meetings and high-level events.
-                </span>
-            </div>
-
-            <div class="stacked-container">
+            <div class="general-grid">
+              <div class="general-left animate-on-scroll">
+                  <h2 class="general-title lang" data-en="General Information" data-id="Informasi Umum">General Information</h2>
+                  <p class="general-sub lang" data-en="Essential Information for Visiting Indonesia" data-id="Informasi Penting untuk Berkunjung ke Indonesia">Essential Information for Visiting Indonesia</p>
+                  <p class="general-text lang" data-en="About Nusa Dua Nusa Dua is a secure and well-managed tourism complex in Bali, offering international-standard hotels, beaches, conference facilities, and cultural experiences. It is widely used for international meetings and high-level events." data-id="Tentang Nusa Dua Nusa Dua adalah kompleks pariwisata yang aman dan terkelola dengan baik di Bali, menawarkan hotel bertaraf internasional, pantai, fasilitas konferensi, dan pengalaman budaya. Area ini sering digunakan untuk pertemuan internasional dan acara tingkat tinggi.">About Nusa Dua Nusa Dua is a secure and well-managed tourism complex in Bali, offering international-standard hotels, beaches, conference facilities, and cultural experiences. It is widely used for international meetings and high-level events.</p>
+              </div>
+              <div class="stacked-container compact-accordion">
                 <!-- Currency -->
                 <div class="bento-item info-card animate-on-scroll delay-1" onclick="toggleInfo(this)">
                     <div class="bento-header">
@@ -1051,6 +1119,7 @@
                         General Emergency: 112 | Police: 110 | Ambulance: 118
                     </div>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -1553,6 +1622,16 @@
         </div>
     </div>
 
+
+    <!-- ================= SPEAKER BIOGRAPHIES VIEW ================= -->
+    <div id="speakers-page" class="page-view">
+        <div class="detail-container">
+            <button onclick="showHome()" class="back-btn lang" data-en="Back to Home" data-id="Kembali ke Beranda">Back to Home</button>
+            <h1 class="lang" data-en="Speaker Biographies" data-id="Biografi Pembicara">Speaker Biographies</h1>
+            <h2 class="lang" data-en="FinCoNet Annual General Meeting & International Seminar" data-id="Pertemuan Umum Tahunan & Seminar Internasional FinCoNet">FinCoNet Annual General Meeting & International Seminar</h2>
+            <div id="spkBios"></div>
+        </div>
+    </div>
 
     <!-- ================= TOURIST DESTINATIONS DETAIL VIEW (WITH MODAL OVERLAY) ================= -->
     <div id="tourist-dest-page" class="page-view">
@@ -2632,7 +2711,7 @@
   'use strict';
 
   const SUB_PAGES = ['day1-page','day2-page','day3-page','tourist-dest-page',
-                     'tourist-culinary-page','tourist-spa-page','tourist-gift-page'];
+                     'tourist-culinary-page','tourist-spa-page','tourist-gift-page','speakers-page'];
   const DESKTOP_MIN = 1200;
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2828,13 +2907,108 @@
   }
   window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  /* ================= SPEAKERS ================= */
+  // Teks dummy biografi (pisahkan paragraf dengan \n\n). Ganti per speaker dengan bio asli.
+  const DUMMY_BIO = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nSed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.';
+  // Isi foto (URL) dan bio asli di sini. group: fin | ind | sem0 | p1 | p2
+  const SPEAKERS = [
+    {id:'s1',  group:'fin',  name:'Friderica Widyasari Dewi', title:'Chairperson of the Board of Commissioners of Indonesia Financial Services Authority (OJK)', photo:'https://lh3.googleusercontent.com/d/1Y7toicvWLHXIqXy5zuebvp7uHmQfvMO1', bio:'Friderica Widyasari Dewi is the Chairperson of the Board of Commissioners of OJK. Prior to her appointment in this role, Friderica served as Chief Executive of Market Conduct Supervision, Financial Education and Consumer Protection from 2022 to 2026. In 2026, she served as the Interim Chairperson and Vice Chairperson of the Board of Commissioners of OJK.\n\nMrs. Friderica Widyasari Dewi attained a Bachelor’s degree in Economics at Gadjah Mada University, and a Master’s degree in Business Administration at California State University of Fresno, CA, USA. Following her Master’s, she pursued a Doctoral Program in Leadership and Innovation Policy and graduated from the program at Gadjah Mada University in 2019.\n\nPreviously, Friderica served as the Director of Market Development at Indonesia Stock Exchange (PT Bursa Efek Indonesia) in 2009–2015, and in a self-regulatory organization (SRO) positioning as the Indonesia Central Securities Depository (PT Kustodian Sentral Efek Indonesia) Director of Finance in 2015-2016 and President Director in 2016-2019, before she became the President Director of BRI Danareksa Sekuritas from 2020 to 2022.\n\nFriderica also on the Advisory Board of the OECD International Network on Financial Education (OECD/INFE).'},
+    {id:'s2',  group:'fin',  name:'Dicky Kartikoyono',    title:'Chief Executive of Market Conduct Supervision, Education, and Consumer Protection of Indonesia Financial Services Authority (OJK)', photo:'https://lh3.googleusercontent.com/d/1af3sFF0CLWiw90xNm7MJGkusI1q-7CtT', bio:'Dicky Kartikoyono is Member of the Board of Commissioners and Chief Executive of Market Conduct Supervision, Financial Education, and Consumer Protection, OJK (2026–2032). \n\nMr. Dicky Kartikoyono earned his Bachelor’s degree in Accounting from the Institute of Economic Science (STIE) YAI in 1994. He later pursued his Master’s degree at George Washington University with a c oncentration in Project Management and graduated in 1999. \n\nHe began his career at Bank Indonesia on April 3, 1995. He has served as Head of the Payment System Policy Department of Bank Indonesia since May 2, 2023. \n\nDicky served as Assistant Governor of Bank Indonesia from 2023 to 2026 and as Head of the Strategic Management and Governance Department from 2022 to 2023. He also served as Head of the Bank Indonesia Representative Office in London from 2020 to 2022, as well as an Executive Director at the Bank Indonesia Representative Office in London during the same period.'},
+    {id:'s3',  group:'fin',  name:'Frank Lofranco',     title:'Chair of FinCoNet and the Deputy Commissioner, Supervision and Enforcement at the Financial Consumer Agency of Canada', photo:'https://lh3.googleusercontent.com/d/1oDPFZPZMot7fRIp9P3UNutEfae6BGaOl', bio:'Frank Lofranco is the Acting Chair of FinCoNet and the Deputy Commissioner, Supervision and Enforcement at the Financial Consumer Agency of Canada. He is a seasoned public sector executive with extensive experience in financial sector regulation, economic and social policy, and business transformation. He has held diverse senior leadership roles with responsibilities spanning strategy, operations, and organizational excellence. Frank holds a Master of Public Administration (MPA) from the University of Guelph.'},
+    {id:'s4',  group:'fin',  name:'Juliana Mozachi Sandri',  title:'Vice Chair of FinCoNet and Head of the Department of Conduct Supervision at the Central Bank of Brazil', photo:'https://lh3.googleusercontent.com/d/1Kw-5Joi3M9aIxwhomw1WiV5FGdXYAkqv', bio:'Juliana Mozachi Sandri is the Head of the Department of Conduct Supervision at the Central Bank of Brazil and the Chair of FinCoNet.\n\nSince 2021, Juliana Mozachi Sandri is the Head of Conduct Supervision of the Banco Central do Brasil, responsible for supervising the Brazilian financial system regarding anti-money laundering and combating terrorism, and Financial Consumer Protection. she has been nominated Vice-Chair of International Financial Consumer Protection Organization (FinCoNet) in 2022, and since 2023 she has been nominated Chair. She is also part of the Brazilian delegation at Financial Action Task Force (FATF).\n\nJuliana is a lawyer, Master of Public Administration by the American University, and Doctor of Education by the University of Illinois in Urbana Champaign. She has been working for the Brazilian government for 16 years in different positions. Before working for the Banco Central do Brasil, Juliana used to work for an international bank.'},
+    {id:'s5',  group:'ind',  name:'Martin Lindsay',  title:'Executive General Manager of Customer Service Direct at Commonwealth Bank of Australia (CBA)', photo:'https://lh3.googleusercontent.com/d/1I2DLJO-3CqUvC_5cyOicDuFJZXzPELXo', bio:'Martin Lindsay is the Executive General Manager of Customer Service Direct at Commonwealth Bank of Australia (CBA), where he leads the bank’s customer service operations and initiatives to enhance customer experience. He has extensive experience in banking and financial services, having held several senior leadership positions across collections, recoveries and retail banking. His previous roles include Head of Retail Collections & Recoveries at Bankwest and Head of Collections at HBOS, as well as leadership positions at CPP Group and GE Capital.\n\nHe has been instrumental in driving customer service transformation through digital innovation, omnichannel integration and the adoption of artificial intelligence to improve customer support and service delivery.'},
+    {id:'s6',  group:'ind',  name:'Giles Dudley',  title:'General Manager of Collectionns and Customer Assistance at Commonnwealth Bank of Australian', photo:'https://lh3.googleusercontent.com/d/1IjQY7_luSXZ3SMmRnjYJWtmxhNUUJ86b', bio:'Giles Dudley is the General Manager of Collections and Customer Assistance at Commonwealth Bank of Australia, where he leads collections, recoveries and financial hardship support functions.\n\nHe has significant experience in banking and financial services, with a particular focus on supporting customers experiencing financial difficulties and improving customer outcomes. His responsibilities also include supporting customers affected by financial abuse and domestic violence through specialised assistance programmes.\n\n Prior to joining Commonwealth Bank, Giles held various positions at RBS/NatWest in the United Kingdom. He is also involved in initiatives that promote financial wellbeing and provide sustainable solutions for customers facing financial hardship.'},
+    {id:'s7',  group:'ind',  name:'Martin King',  title:'General Manager of The Enterprise Programme Office at Bank of New Zealand (BNZ)', photo:'https://lh3.googleusercontent.com/d/1wqkTPvA74DFtvZnjEeuoezzEC5npLf4k', bio:'Martin King is the General Manager of the Enterprise Programme Office at Bank of New Zealand (BNZ). \n\nHe has more than 25 years of experience in financial services across New Zealand and the United Kingdom. Prior to his current role, Martin led BNZ’s customer assistance and vulnerability functions, overseeing support for customers experiencing financial hardship, complaint resolution and other challenging circumstances. \n\n\Since November 2019, he has played a key role in strengthening BNZ’s approach to customer vulnerability and improving outcomes for customers. Before joining BNZ, he held similar leadership positions at Lloyds Banking Group and has contributed to various industry forums in the United Kingdom, New Zealand and internationally.'},
+    {id:'s8',  group:'ind',  name:'Lim Lee Lian (Lillian)',  title:'Head of Customer Feedback and Resolution Management at Maybank', photo:'', bio:'Lim Lee Lian (Lillian) is the Head of Customer Feedback and Resolution Management at Maybank, where she leads the function responsible for managing customer feedback and complaints. \n\nHer area of responsibility focuses on customer complaint handling, resolution management and strengthening the bank’s approach to addressing customer concerns. Through this role, she contributes to enhancing customer experience, improving complaint resolution processes and promoting customer-centric service delivery within the banking sector.'},
+    {id:'s9',  group:'ind',  name:'Dian Ayu Yustina',  title:'Head of Macroeconomic and Financial Market Research at PT Bank Mandiri (Persero)', photo:'', bio:'Dian Ayu Yustina is a Senior Economist and currently serves as Head of Macroeconomic and Financial Market Research at PT Bank Mandiri (Persero) Tbk. She has extensive experience in economic research and financial market analysis, having previously served as an Economist at Bank Indonesia (2006 2011) and as an Economist and Bond Analyst at Bank Danamon (2012–2020) \n\nHer areas of expertise include macroeconomic analysis, foreign exchange and bond markets, and economic policy formulation. She holds a postgraduate degree in Economics and Finance from the University of Queensland, Australia, and a Bachelor’s degree in Economics from the University of Indonesia.'},   
+    {id:'s10', group:'ind',  name:'Ismail Ilyas',  title:'Director of Risk Management, Legal and Compliance at PT Pegadaian (Persero)', photo:'', bio:'Ismail Ilyas serves as Director of Risk Management, Legal and Compliance at PT Pegadaian (Persero), Indonesia’s state-owned pawnbroking and financial services company. Prior to his current appointment in 2025, he served as President Director of Dana Pensiun Pegadaian (Pegadaian Pension Fund).\n\nIn his current role, he is responsible for overseeing the company’s risk management framework, legal affairs, and regulatory compliance, while supporting the strengthening of corporate governance and institutional resilience.\n\nHe is an alumnus of Andalas University and has shared his professional experience and leadership insights with the academic community.'},   
+    {id:'s11', group:'p1',   name:'Matthew Soursourian ',  title:'Senior Financial Consumer Protection Policy Specialist, OECD', photo:'', bio:'Matthew Soursourian is a Senior Policy Analyst in the Capital Markets and Financial Institutions Division of the OECD Directorate for Financial and Enterprise Affairs. He has worked at the OECD on financial consumer protection since 2020. Prior to joining the OECD, he worked at the World Bank, the International Finance Corporation, the New York City Department of Consumer and Worker Protection, and the Federal Reserve Bank of San Francisco. He holds a bachelor’s degree from Brown University and a master’s degree from the School of Public and International Affairs at Princeton University.'},
+    {id:'s12', group:'p1',   name:'H.E. Arif Havas Oegroseno', title:'Vice Minister of Foreign Affairs, Indonesia', photo:'', bio:'H.E. Arif Havas Oegroseno has served as Vice Minister for Foreign Affairs since October 2024 as a member of the Red and White Cabinet under President Prabowo. Previously, he served as Indonesia’s Ambassador to Germany (2018–2024), Vice Minister at the Coordinating Ministry for Maritime Affairs and Investment (2015–2018), and Ambassador to Belgium, Luxembourg, and the European Union (2010–2015). \n\nVice Minister Havas is an alumnus of the Faculty of Law at Diponegoro University and a graduate of Harvard Law School. He has had a diplomatic career spanning over 30 years, with key assignments in Geneva and Lisbon. He served as Director General for Law and International Treaties (2008–2010) and Director for Political, Security, and Regional Agreements (2002–2008). In 2010, he became the first Indonesian to preside over the UNCLOS Conference at the United Nations. \n\nThroughout his career, he has led major negotiations on maritime boundaries, extradition, trade, and sustainable development, and was instrumental in developing Indonesia’s Ocean Policy and the Archipelagic and Island States (AIS) Forum. \n\nHe has received honorary medals from Belgium and serves on international law panels. A frequent lecturer, he has spoken at leading universities, including the Rhodes Academy of Oceans Law and Policy, as well as at major international conferences.'},
+    {id:'s13', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
+    {id:'s14', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
+    {id:'s15', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
+    {id:'s16', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},
+    {id:'s17', group:'p1',   name:'Speaker Name 10', title:'Deputy Minister of Foreign Affairs of Indonesia', photo:'', bio:'Biography paragraph...'},    
+    {id:'s18', group:'p2',   name:'Speaker Name 11', title:'Department of Market Conduct Supervision, OJK', photo:'', bio:'Biography paragraph...'},
+    {id:'s19', group:'p2',   name:'Speaker Name 12', title:'Bank Indonesia', photo:'', bio:'Biography paragraph...'}
+  ];
+
+  const BIO_BLOCKS = [
+    {group:'fin'},
+    {group:'ind',  h:'Industry Dialogue', sub:'Industry Dialogue on Addressing Financial Hardship'},
+    {group:'sem0', h:'International Seminar', sub:'The Role of Market Conduct Supervision in Building Trust in Financial Services'},
+    {group:'p1', panel:'Panel Discussion 1: Market Conduct Supervision in the Fight Against Financial Scams and Fraud'},
+    {group:'p2', panel:'Panel Discussion 2: Supervision and Enforcement: Striking the Right Balance'}
+  ];
+
+  const avatar = n => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#dfe8ee"/><text x="50%" y="55%" font-family="Helvetica,Arial" font-size="110" fill="#0f1f3d" text-anchor="middle">${n.split(' ').map(w => w[0]).slice(0, 2).join('')}</text></svg>`);
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function renderSpeakers() {
+    $('#spkTrack').innerHTML = SPEAKERS.map(s => `
+      <div class="slider-card speaker-card" onclick="openSpeaker('${s.id}')">
+        <div class="slider-card-img-wrapper"><img src="${s.photo || avatar(s.name)}" alt="${esc(s.name)}"></div>
+        <div class="slider-card-content"><h3>${esc(s.name)}</h3><p>${esc(s.title)}</p></div>
+      </div>`).join('');
+
+    $('#spkBios').innerHTML = BIO_BLOCKS.map(b => {
+      const head = (b.h ? `<h3 class="bio-group-title">${b.h}</h3><p class="bio-group-sub">${b.sub}</p>` : '')
+                 + (b.panel ? `<h4 class="bio-panel-title">${b.panel}</h4>` : '');
+      const rows = SPEAKERS.filter(s => s.group === b.group).map(s => `
+        <div class="bio-row" id="bio-${s.id}">
+          <div class="bio-head">
+            <img src="${s.photo || avatar(s.name)}" alt="${esc(s.name)}">
+            <div class="bio-id"><h3>${esc(s.name)}</h3><div class="bio-title">${esc(s.title)}</div></div>
+          </div>
+          <div class="bio-body">${s.bio.split('\n\n').map(t => `<p>${esc(t)}</p>`).join('')}</div>
+        </div>`).join('');
+      return head + rows;
+    }).join('');
+  }
+
+  window.openSpeaker = id => {
+    go('speakers-page');
+    setTimeout(() => document.getElementById('bio-' + id)?.scrollIntoView({behavior:'smooth', block:'start'}), 150);
+  };
+
+  function makeSlider(trackId, boxId, dotsId) {
+    const tr = document.getElementById(trackId), box = document.getElementById(boxId), dots = document.getElementById(dotsId) || document.createElement('div');
+    let i = 0;
+    const per = () => window.innerWidth > 992 ? 3 : 1;
+    const max = () => Math.max(0, tr.children.length - per());
+    const renderDots = () => {
+      dots.innerHTML = '';
+      for (let n = 0; n <= max(); n++) {
+        const d = document.createElement('div'); d.className = 'slider-dot';
+        d.onclick = () => to(n); dots.appendChild(d);
+      }
+    };
+    const to = n => {
+      i = n > max() ? 0 : n < 0 ? max() : n;
+      const step = tr.children[0].getBoundingClientRect().width + 20;
+      tr.style.transform = `translateX(${-i * step}px)`;
+      [...dots.children].forEach((d, k) => d.classList.toggle('active', k === i));
+    };
+    let x = null;
+    box.addEventListener('pointerdown', e => x = e.clientX);
+    box.addEventListener('pointerup', e => { if (x === null) return; const d = x - e.clientX; x = null; if (Math.abs(d) > 50) to(i + (d > 0 ? 1 : -1)); });
+    box.addEventListener('pointerleave', () => x = null);
+    window.addEventListener('resize', () => { renderDots(); to(Math.min(i, max())); });
+    renderDots(); to(0);
+    return { next: () => to(i + 1), prev: () => to(i - 1) };
+  }
+
   /* ================= INIT ================= */
   document.addEventListener('DOMContentLoaded', () => {
     let saved = 'en';
     try { saved = localStorage.getItem('lang') || 'en'; } catch (_) {}
     setLanguage(saved);
     initMegaMenu();
+    renderSpeakers();
     initSlider();
+    const spk = makeSlider('spkTrack', 'spkContainer', 'spkDots');
+    window.spkNext = spk.next; window.spkPrev = spk.prev;
     initScrollEffects();
     route();
   });
